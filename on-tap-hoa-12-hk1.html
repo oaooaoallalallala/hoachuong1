@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Ôn Tập Hóa Học 12 HK1 — Ester • Lipid • Xà phòng &amp; Chất giặt rửa</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --bg-grad: #e2e8f0;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --primary: #0f766e;
+    --primary-hover: #0d9488;
+    --primary-soft: #ccfbf1;
+    --accent: #0284c7;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --ok-border: #86efac;
+    --bad: #b91c1c;
+    --bad-bg: #fee2e2;
+    --bad-border: #fca5a5;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --svg-bg: #f8fafc;
+    --svg-text: #0f172a;
+    --svg-muted: #475569;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --bg-grad: #111827;
+    --card: #1e293b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --primary: #14b8a6;
+    --primary-hover: #2dd4bf;
+    --primary-soft: rgba(20, 184, 166, 0.16);
+    --accent: #38bdf8;
+    --ok: #4ade80;
+    --ok-bg: rgba(22, 163, 74, 0.18);
+    --ok-border: #22c55e;
+    --bad: #f87171;
+    --bad-bg: rgba(220, 38, 38, 0.18);
+    --bad-border: #ef4444;
+    --warn: #fbbf24;
+    --warn-bg: rgba(245, 158, 11, 0.16);
+    --svg-bg: #0f172a;
+    --svg-text: #f1f5f9;
+    --svg-muted: #94a3b8;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.5; }
+  sub, sup { font-size: 0.74em; line-height: 0; }
+  .app { max-width: 920px; margin: 0 auto; padding: 12px 14px 48px; }
+
+  /* Header */
+  header.topbar {
+    background: linear-gradient(135deg, #0f766e, #0369a1);
+    color: #fff;
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+  .topbar-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .topbar h1 { margin: 0 0 4px; font-size: 1.28rem; font-weight: 800; letter-spacing: -0.01em; }
+  .topbar .subtitle { font-size: 0.86rem; opacity: 0.92; margin: 0; }
+  .top-actions { display: flex; gap: 6px; align-items: center; }
+  .icon-btn {
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    padding: 7px 11px;
+    border-radius: 9px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 36px;
+  }
+  .icon-btn:hover { background: rgba(255,255,255,0.24); }
+  .stats-strip {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
+    font-size: 0.8rem;
+  }
+  .stat-pill {
+    background: rgba(255,255,255,0.16);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .note-banner {
+    background: var(--warn-bg);
+    color: var(--warn);
+    border: 1px solid rgba(180,83,9,0.28);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    margin-bottom: 12px;
+  }
+
+  /* Nav Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .tab {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    padding: 10px 6px;
+    border-radius: 11px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    min-height: 44px;
+    transition: all 0.15s;
+  }
+  .tab.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .tab .badge-cnt {
+    display: inline-block;
+    background: rgba(0,0,0,0.12);
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    margin-left: 3px;
+  }
+  .tab.active .badge-cnt { background: rgba(255,255,255,0.25); }
+
+  /* Card & Controls */
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+  .filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; align-items: center; }
+  .pill {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 36px;
+  }
+  .pill.active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .search-input {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+  }
+  .toggle-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.83rem; color: var(--muted); align-items: center; }
+  .toggle-row label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+
+  /* Question palette grid */
+  .palette-toggle {
+    width: 100%; background: var(--bg); border: 1px solid var(--border);
+    color: var(--text); padding: 8px 12px; border-radius: 9px; font-size: 0.82rem;
+    font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+  }
+  .palette {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+    gap: 5px;
+    margin-top: 10px;
+  }
+  .q-dot {
+    height: 34px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text); font-size: 0.78rem; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .q-dot.current { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .q-dot.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+  .q-dot.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad); }
+  .q-dot.partial { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
+  .q-dot.done { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+
+  /* Question Card */
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+  .q-meta {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 6px; margin-bottom: 10px;
+  }
+  .q-tags { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .tag {
+    font-size: 0.73rem; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+    background: var(--primary-soft); color: var(--primary);
+  }
+  .tag.type-tf { background: rgba(2,132,199,0.14); color: var(--accent); }
+  .tag.lvl { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+  .q-num { font-size: 0.86rem; font-weight: 800; color: var(--muted); }
+  .q-text { font-size: 1.02rem; font-weight: 600; margin: 0 0 12px; color: var(--text); }
+  .lab-svg { width: 100%; height: auto; display: block; margin: 8px 0 14px; border: 1px solid var(--border); border-radius: 12px; }
+
+  /* Options */
+  .opts { display: grid; gap: 8px; }
+  .opt-btn {
+    width: 100%; text-align: left;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    padding: 11px 13px;
+    border-radius: 11px;
+    font-size: 0.94rem;
+    cursor: pointer;
+    display: flex; align-items: flex-start; gap: 10px;
+    min-height: 46px;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); }
+  .opt-key {
+    min-width: 26px; height: 26px; border-radius: 7px;
+    background: var(--card); border: 1px solid var(--border);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 0.82rem; font-weight: 800; flex-shrink: 0;
+  }
+  .opt-btn.selected { border-color: var(--accent); background: rgba(2,132,199,0.12); }
+  .opt-btn.selected .opt-key { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .opt-btn.correct { border-color: var(--ok-border); background: var(--ok-bg); }
+  .opt-btn.correct .opt-key { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .opt-btn.wrong { border-color: var(--bad-border); background: var(--bad-bg); }
+  .opt-btn.wrong .opt-key { background: var(--bad); color: #fff; border-color: var(--bad); }
+
+  /* True/False Rows */
+  .tf-list { display: grid; gap: 8px; }
+  .tf-row {
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    border-radius: 11px;
+    padding: 10px 12px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .tf-row.row-ok { border-color: var(--ok-border); background: var(--ok-bg); }
+  .tf-row.row-bad { border-color: var(--bad-border); background: var(--bad-bg); }
+  .tf-stem { font-size: 0.93rem; }
+  .tf-btns { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .tf-btn {
+    padding: 7px 18px; border-radius: 8px; border: 1.5px solid var(--border);
+    background: var(--card); color: var(--text); font-weight: 700; font-size: 0.85rem;
+    cursor: pointer; min-height: 38px; min-width: 78px;
+  }
+  .tf-btn.picked-t { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tf-btn.picked-f { background: #64748b; border-color: #64748b; color: #fff; }
+  .tf-btn.ans-ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .tf-btn.ans-bad { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .tf-score-badge { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+
+  /* Explanation box */
+  .exp-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 11px;
+    background: var(--primary-soft);
+    border-left: 4px solid var(--primary);
+    font-size: 0.9rem;
+  }
+  .exp-box strong.verdict-ok { color: var(--ok); }
+  .exp-box strong.verdict-bad { color: var(--bad); }
+
+  /* Buttons */
+  .btn {
+    border: none; background: var(--primary); color: #fff;
+    padding: 10px 16px; border-radius: 10px; font-size: 0.9rem; font-weight: 700;
+    cursor: pointer; min-height: 44px;
+  }
+  .btn:hover { background: var(--primary-hover); }
+  .btn.secondary { background: var(--card); color: var(--text); border: 1.5px solid var(--border); }
+  .btn.danger { background: var(--bad); color: #fff; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .nav-bar {
+    display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .nav-bar .btn { flex: 1 1 120px; }
+
+  /* Exam bar */
+  .exam-hud {
+    position: sticky; top: 8px; z-index: 20;
+    background: var(--card);
+    border: 1.5px solid var(--primary);
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+  .timer { font-size: 1.15rem; font-weight: 800; color: var(--primary); font-variant-numeric: tabular-nums; }
+  .timer.low { color: var(--bad); }
+  .result-hero {
+    text-align: center; padding: 20px 14px; border-radius: 14px;
+    background: linear-gradient(135deg, rgba(15,118,110,0.12), rgba(2,132,199,0.12));
+    border: 1.5px solid var(--primary);
+    margin-bottom: 14px;
+  }
+  .result-score { font-size: 2.5rem; font-weight: 900; color: var(--primary); margin: 4px 0; }
+  .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 12px; }
+  .result-cell { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px; font-size: 0.82rem; }
+  .result-cell b { display: block; font-size: 1.1rem; }
+
+  /* Cheatsheet & SVGs */
+  .sheet-section h3 { margin: 0 0 8px; color: var(--primary); font-size: 1.05rem; }
+  .sheet-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 8px 0 12px; }
+  .sheet-table th, .sheet-table td { border: 1px solid var(--border); padding: 7px 8px; text-align: left; }
+  .sheet-table th { background: var(--bg); }
+  .table-wrap { overflow-x: auto; }
+  .empty-state { text-align: center; padding: 32px 16px; color: var(--muted); }
+  .hidden { display: none !important; }
+  footer { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 20px; }
+
+  @media (max-width: 560px) {
+    .app { padding: 8px 9px 44px; }
+    .topbar { padding: 13px 14px; }
+    .topbar h1 { font-size: 1.1rem; }
+    .tabs { grid-template-columns: repeat(2, 1fr); }
+    .q-card { padding: 13px; }
+    .q-text { font-size: 0.97rem; }
+    .tf-btn { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-row">
+      <div>
+        <h1>Ôn Tập Hóa Học 12 HK1</h1>
+        <p class="subtitle">Chuyên đề Ester • Lipid • Xà phòng &amp; Chất giặt rửa — Chuẩn GDPT 2018 (88 câu)</p>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="themeBtn" type="button" title="Đổi giao diện Sáng / Tối">🌙 Tối</button>
+        <button class="icon-btn" id="resetBtn" type="button" title="Xóa tiến độ làm bài">↺ Đặt lại</button>
+      </div>
+    </div>
+    <div class="stats-strip" id="statsStrip">
+      <span class="stat-pill">Đã làm: <b id="stDone">0</b>/88</span>
+      <span class="stat-pill">Đúng MCQ: <b id="stOkMcq">0</b>/73</span>
+      <span class="stat-pill">Đúng trọn Đ/S: <b id="stOkTf">0</b>/15</span>
+      <span class="stat-pill">Cần ôn lại: <b id="stWrong">0</b></span>
+    </div>
+  </header>
+
+  <div class="note-banner">
+    ℹ️ <b>Lưu ý:</b> Đây là bản dựng lại chuẩn GDPT 2018 (giữ đúng cấu trúc <b>88 câu = 73 MCQ + 15 Đ/S</b>; Ester 41 • Lipid 31 • Xà phòng &amp; CGR 16, hoạt động 100% offline), bao gồm các câu được khôi phục từ lịch sử (Câu 1, 32, 39 Ester &amp; Đ/S benzyl acetate). Bạn có thể gửi 9 trang đề gốc nếu muốn thay thế nguyên văn từng câu.
+  </div>
+
+  <nav class="tabs" aria-label="Chế độ học">
+    <button class="tab active" data-tab="practice" type="button">Luyện tập</button>
+    <button class="tab" data-tab="exam" type="button">Thi thử 45p</button>
+    <button class="tab" data-tab="wrong" type="button">Câu sai <span class="badge-cnt" id="wrongBadge">0</span></button>
+    <button class="tab" data-tab="ref" type="button">Sơ đồ TN</button>
+  </nav>
+
+  <!-- ================= PRACTICE VIEW ================= -->
+  <section id="view-practice">
+    <div class="panel">
+      <div class="filter-row" id="topicFilters">
+        <button class="pill active" data-topic="all" type="button">Tất cả (88)</button>
+        <button class="pill" data-topic="ester" type="button">Ester (41)</button>
+        <button class="pill" data-topic="lipid" type="button">Lipid (31)</button>
+        <button class="pill" data-topic="soap" type="button">Xà phòng &amp; CGR (16)</button>
+      </div>
+      <div class="filter-row" id="typeFilters">
+        <button class="pill active" data-type="all" type="button">Mọi dạng (88)</button>
+        <button class="pill" data-type="mcq" type="button">Trắc nghiệm (73)</button>
+        <button class="pill" data-type="tf" type="button">Đúng / Sai (15)</button>
+      </div>
+      <input type="search" id="searchBox" class="search-input" placeholder="Tìm nhanh theo từ khóa, tên chất, công thức (vd: tristearin, Tollens, NaCl, omega-3)...">
+      <div class="toggle-row">
+        <label><input type="checkbox" id="shuffleQ"> Xáo trộn thứ tự câu</label>
+        <label><input type="checkbox" id="shuffleOpts"> Xáo trộn đáp án A–D</label>
+        <label><input type="checkbox" id="showAllMode"> Hiện tất cả câu cùng lúc</label>
+      </div>
+    </div>
+
+    <div class="panel" id="paletteWrap">
+      <button class="palette-toggle" id="paletteToggle" type="button">
+        <span>Bảng chọn nhanh câu hỏi (<span id="filteredCount">88</span> câu)</span>
+        <span id="paletteArrow">▼</span>
+      </button>
+      <div class="palette hidden" id="practicePalette"></div>
+    </div>
+
+    <div id="practiceArea"></div>
+  </section>
+
+  <!-- ================= EXAM VIEW ================= -->
+  <section id="view-exam" class="hidden">
+    <div class="panel" id="examSetup">
+      <h2 style="margin:0 0 8px;font-size:1.15rem;">Đề Thi Thử Chuẩn GDPT 2018 (10,0 điểm)</h2>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:0.9rem;">
+        Cấu trúc đề ngẫu nhiên: <b>20 câu trắc nghiệm (5,0 điểm)</b> + <b>5 câu Đúng/Sai (5,0 điểm)</b>. Thời gian làm bài <b>45 phút</b>.
+        <br>Thang điểm Đúng/Sai lũy tiến (QĐ 764/QĐ-BGDĐT): 1 ý đúng = 0,10 đ • 2 ý = 0,25 đ • 3 ý = 0,50 đ • 4 ý = 1,00 đ.
+      </p>
+      <div class="filter-row" id="examTopicRow">
+        <button class="pill active" data-etopic="all" type="button">Tổng hợp cả 3 bài</button>
+        <button class="pill" data-etopic="ester" type="button">Chỉ Ester (20 MCQ + 5 Đ/S)</button>
+        <button class="pill" data-etopic="lipid" type="button">Chỉ Lipid (20 MCQ + 5 Đ/S)</button>
+      </div>
+      <div style="margin-top:12px;">
+        <button class="btn" id="startExamBtn" type="button">▶ Bắt đầu làm bài thi</button>
+      </div>
+    </div>
+
+    <div id="examRunning" class="hidden">
+      <div class="exam-hud">
+        <div>
+          <div style="font-size:0.75rem;color:var(--muted);font-weight:700;">THỜI GIAN CÒN LẠI</div>
+          <div class="timer" id="examTimer">45:00</div>
+        </div>
+        <div style="font-size:0.84rem;font-weight:700;">Đã chọn: <span id="examAnswered">0</span>/25 câu</div>
+        <button class="btn" id="submitExamBtn" type="button">Nộp bài &amp; Chấm điểm</button>
+      </div>
+      <div class="panel">
+        <div class="palette" id="examPalette"></div>
+      </div>
+      <div id="examSummary"></div>
+      <div id="examQuestions"></div>
+    </div>
+  </section>
+
+  <!-- ================= WRONG REVIEW VIEW ================= -->
+  <section id="view-wrong" class="hidden">
+    <div class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+      <div>
+        <h2 style="margin:0;font-size:1.1rem;">Ngân hàng câu sai cần ôn lại</h2>
+        <p style="margin:2px 0 0;font-size:0.84rem;color:var(--muted);">Các câu trả lời sai trong Luyện tập hoặc Thi thử tự động lưu ở đây. Làm đúng lại sẽ được gỡ khỏi danh sách.</p>
+      </div>
+      <button class="btn secondary" id="clearWrongBtn" type="button">Xóa hết danh sách</button>
+    </div>
+    <div id="wrongArea"></div>
+  </section>
+
+  <!-- ================= REFERENCE & SVG LABS VIEW ================= -->
+  <section id="view-ref" class="hidden">
+    <div class="panel sheet-section">
+      <h3>1. Tóm tắt thang điểm &amp; công thức cần nhớ</h3>
+      <div class="table-wrap">
+        <table class="sheet-table">
+          <thead><tr><th>Chất / Acid béo</th><th>Công thức</th><th>M (g/mol)</th><th>Đặc điểm</th></tr></thead>
+          <tbody>
+            <tr><td>Methyl formate</td><td>HCOOCH<sub>3</sub></td><td>60</td><td>Tráng bạc (Tollens)</td></tr>
+            <tr><td>Ethyl formate</td><td>HCOOC<sub>2</sub>H<sub>5</sub></td><td>74</td><td>Tráng bạc (Tollens)</td></tr>
+            <tr><td>Methyl acetate</td><td>CH<sub>3</sub>COOCH<sub>3</sub></td><td>74</td><td>Sôi thấp hơn acid/alcohol</td></tr>
+            <tr><td>Ethyl acetate</td><td>CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub></td><td>88</td><td>Mùi dịu nhẹ, ít tan</td></tr>
+            <tr><td>Vinyl acetate</td><td>CH<sub>3</sub>COOCH=CH<sub>2</sub></td><td>86</td><td>+ NaOH → muối + CH<sub>3</sub>CHO</td></tr>
+            <tr><td>Phenyl acetate</td><td>CH<sub>3</sub>COOC<sub>6</sub>H<sub>5</sub></td><td>136</td><td>+ NaOH theo tỉ lệ 1 : 2</td></tr>
+            <tr><td>Benzyl acetate</td><td>CH<sub>3</sub>COOCH<sub>2</sub>C<sub>6</sub>H<sub>5</sub></td><td>150</td><td>Mùi hoa nhài, tỉ lệ 1 : 1</td></tr>
+            <tr><td>Isoamyl acetate</td><td>CH<sub>3</sub>COOCH<sub>2</sub>CH<sub>2</sub>CH(CH<sub>3</sub>)<sub>2</sub></td><td>130</td><td>Mùi chuối chín</td></tr>
+            <tr><td>Palmitic acid / Tripalmitin</td><td>C<sub>15</sub>H<sub>31</sub>COOH / (C<sub>15</sub>H<sub>31</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub></td><td>256 / 806</td><td>No (16C)</td></tr>
+            <tr><td>Stearic acid / Tristearin</td><td>C<sub>17</sub>H<sub>35</sub>COOH / (C<sub>17</sub>H<sub>35</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub></td><td>284 / 890</td><td>No (18C)</td></tr>
+            <tr><td>Oleic acid / Triolein</td><td>C<sub>17</sub>H<sub>33</sub>COOH / (C<sub>17</sub>H<sub>33</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub></td><td>282 / 884</td><td>1 C=C (omega-9)</td></tr>
+            <tr><td>Linoleic acid / Trilinolein</td><td>C<sub>17</sub>H<sub>31</sub>COOH / (C<sub>17</sub>H<sub>31</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub></td><td>280 / 878</td><td>2 C=C (omega-6)</td></tr>
+            <tr><td>Sodium palmitate / stearate</td><td>C<sub>15</sub>H<sub>31</sub>COONa / C<sub>17</sub>H<sub>35</sub>COONa</td><td>278 / 306</td><td>Xà phòng rắn</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel sheet-section">
+      <h3>2. Thí nghiệm điều chế ethyl acetate</h3>
+      <div id="refSvg1"></div>
+      <p style="font-size:0.86rem;color:var(--muted);margin:0;">H<sub>2</sub>SO<sub>4</sub> đặc vừa xúc tác vừa hút nước. NaCl bão hòa làm giảm độ tan ethyl acetate và tăng khối lượng riêng lớp dưới để ester nổi lên rõ rệt.</p>
+    </div>
+    <div class="panel sheet-section">
+      <h3>3. So sánh thủy phân ethyl acetate trong acid và kiềm</h3>
+      <div id="refSvg2"></div>
+      <p style="font-size:0.86rem;color:var(--muted);margin:0;">Môi trường acid: thuận nghịch (còn lớp ester). Môi trường kiềm (NaOH): xà phòng hóa một chiều (dung dịch đồng nhất).</p>
+    </div>
+    <div class="panel sheet-section">
+      <h3>4. Quy trình nấu xà phòng từ chất béo</h3>
+      <div id="refSvg3"></div>
+      <p style="font-size:0.86rem;color:var(--muted);margin:0;">Thêm NaCl bão hòa (muối hóa) giúp xà phòng kết tinh nổi lên trên, tách khỏi lớp dung dịch chứa glycerol và NaOH dư.</p>
+    </div>
+    <div class="panel sheet-section">
+      <h3>5. Cơ chế tẩy rửa của xà phòng &amp; chất giặt rửa (Micelle)</h3>
+      <div id="refSvg4"></div>
+      <p style="font-size:0.86rem;color:var(--muted);margin:0;">Xà phòng mất tác dụng trong nước cứng (tạo kết tủa với Ca<sup>2+</sup>, Mg<sup>2+</sup>); chất giặt rửa tổng hợp không kết tủa nhưng loại mạch nhánh khó phân hủy sinh học.</p>
+    </div>
+  </section>
+
+  <footer>Hóa học 12 HK1 • Lưu trữ cục bộ tự động (an toàn trên thiết bị di động &amp; chế độ ẩn danh) • Không cần Internet</footer>
+</div>
+
+<script>
+const SVGS = {"esterification": "<svg viewBox=\"0 0 560 220\" class=\"lab-svg\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Sơ đồ thí nghiệm điều chế ethyl acetate\">\n  <rect x=\"0\" y=\"0\" width=\"560\" height=\"220\" rx=\"14\" fill=\"var(--svg-bg)\"/>\n  <!-- Alcohol lamp -->\n  <ellipse cx=\"115\" cy=\"192\" rx=\"34\" ry=\"8\" fill=\"#cbd5e1\"/>\n  <path d=\"M90 190 L98 164 L132 164 L140 190 Z\" fill=\"#64748b\"/>\n  <rect x=\"110\" y=\"156\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#e2e8f0\"/>\n  <path d=\"M115 130 C107 142 106 150 115 156 C124 150 123 142 115 130 Z\" fill=\"#f59e0b\"/>\n  <path d=\"M115 139 C111 146 111 151 115 154 C119 151 119 146 115 139 Z\" fill=\"#fef08a\"/>\n  <!-- Round bottom flask / tilted test tube A -->\n  <g transform=\"translate(115,96) rotate(-25)\">\n    <rect x=\"-18\" y=\"-42\" width=\"36\" height=\"84\" rx=\"18\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n    <path d=\"M-16 8 L16 8 L16 24 A16 16 0 0 1 -16 24 Z\" fill=\"#bae6fd\" opacity=\"0.88\"/>\n    <circle cx=\"-4\" cy=\"22\" r=\"2.2\" fill=\"#0284c7\" opacity=\"0.7\"/>\n    <circle cx=\"5\" cy=\"16\" r=\"1.8\" fill=\"#0284c7\" opacity=\"0.7\"/>\n    <!-- Rubber stopper -->\n    <rect x=\"-16\" y=\"-48\" width=\"32\" height=\"10\" rx=\"2\" fill=\"#475569\"/>\n  </g>\n  <!-- Clamp -->\n  <line x1=\"40\" y1=\"196\" x2=\"40\" y2=\"26\" stroke=\"#475569\" stroke-width=\"4\"/>\n  <line x1=\"20\" y1=\"196\" x2=\"62\" y2=\"196\" stroke=\"#475569\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <line x1=\"40\" y1=\"78\" x2=\"96\" y2=\"78\" stroke=\"#64748b\" stroke-width=\"3\"/>\n  <!-- Delivery tube -->\n  <path d=\"M98 54 L98 42 Q98 30 112 30 L345 30 Q360 30 360 44 L360 116\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"3.2\" stroke-linecap=\"round\"/>\n  <path d=\"M98 54 L98 42 Q98 30 112 30 L345 30 Q360 30 360 44 L360 116\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"1.3\" stroke-linecap=\"round\"/>\n  <!-- Vapor arrows -->\n  <path d=\"M210 24 L232 24\" stroke=\"#0ea5e9\" stroke-width=\"2\" marker-end=\"url(#arr1)\"/>\n  <defs>\n    <marker id=\"arr1\" markerWidth=\"6\" markerHeight=\"6\" refX=\"5\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#0ea5e9\"/>\n    </marker>\n  </defs>\n  <!-- Beaker with cold water -->\n  <path d=\"M312 104 L312 184 Q312 192 320 192 L400 192 Q408 192 408 184 L408 104\" fill=\"#e0f2fe\" fill-opacity=\"0.55\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n  <rect x=\"314\" y=\"138\" width=\"92\" height=\"52\" rx=\"4\" fill=\"#7dd3fc\" opacity=\"0.45\"/>\n  <!-- Receiving test tube B -->\n  <rect x=\"342\" y=\"84\" width=\"36\" height=\"96\" rx=\"18\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.3\"/>\n  <!-- Bottom layer: saturated NaCl -->\n  <path d=\"M343.5 144 L376.5 144 L376.5 162 A16.5 16.5 0 0 1 343.5 162 Z\" fill=\"#93c5fd\" opacity=\"0.85\"/>\n  <!-- Top layer: ethyl acetate -->\n  <rect x=\"343.5\" y=\"128\" width=\"33\" height=\"16\" fill=\"#fde047\" opacity=\"0.9\"/>\n  <line x1=\"343.5\" y1=\"144\" x2=\"376.5\" y2=\"144\" stroke=\"#d97706\" stroke-width=\"1.2\"/>\n  <!-- Labels -->\n  <text x=\"160\" y=\"114\" font-size=\"11.5\" font-weight=\"600\" fill=\"var(--svg-text)\">C₂H₅OH + CH₃COOH</text>\n  <text x=\"160\" y=\"130\" font-size=\"11\" fill=\"var(--svg-muted)\">+ H₂SO₄ đặc (đun nhẹ)</text>\n  <text x=\"180\" y=\"19\" font-size=\"11\" font-weight=\"600\" fill=\"#0284c7\">Hơi ester + H₂O</text>\n  <text x=\"418\" y=\"135\" font-size=\"11\" font-weight=\"600\" fill=\"#b45309\">Lớp trên: CH₃COOC₂H₅</text>\n  <text x=\"418\" y=\"156\" font-size=\"11\" fill=\"#1d4ed8\">Lớp dưới: dd NaCl bão hòa</text>\n  <text x=\"418\" y=\"177\" font-size=\"10.5\" fill=\"var(--svg-muted)\">Cốc nước lạnh làm ngưng tụ</text>\n  <text x=\"86\" y=\"210\" font-size=\"10.5\" fill=\"var(--svg-muted)\">Ống nghiệm A</text>\n  <text x=\"330\" y=\"210\" font-size=\"10.5\" fill=\"var(--svg-muted)\">Ống nghiệm B</text>\n</svg>", "saponification_ester": "<svg viewBox=\"0 0 560 215\" class=\"lab-svg\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"So sánh thủy phân ethyl acetate trong H2SO4 loãng và NaOH\">\n  <rect x=\"0\" y=\"0\" width=\"560\" height=\"215\" rx=\"14\" fill=\"var(--svg-bg)\"/>\n  <!-- Tube 1: H2SO4 dilute -->\n  <text x=\"145\" y=\"26\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"var(--svg-text)\">Ống 1: + H₂SO₄ loãng (20%)</text>\n  <text x=\"145\" y=\"42\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"var(--svg-muted)\">Đun cách thủy 65–70°C, 5 phút</text>\n  <!-- Water bath 1 -->\n  <rect x=\"65\" y=\"88\" width=\"160\" height=\"90\" rx=\"8\" fill=\"#e0f2fe\" fill-opacity=\"0.45\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <text x=\"145\" y=\"196\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#b45309\">Vẫn tách 2 lớp rõ rệt (thuận nghịch)</text>\n  <rect x=\"122\" y=\"56\" width=\"46\" height=\"106\" rx=\"22\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2.4\"/>\n  <!-- Bottom aqueous layer -->\n  <path d=\"M123.5 118 L166.5 118 L166.5 140 A21.5 21.5 0 0 1 123.5 140 Z\" fill=\"#93c5fd\" opacity=\"0.8\"/>\n  <!-- Top ester layer (slightly thinner) -->\n  <rect x=\"123.5\" y=\"102\" width=\"43\" height=\"16\" fill=\"#fde047\" opacity=\"0.9\"/>\n  <line x1=\"123.5\" y1=\"118\" x2=\"166.5\" y2=\"118\" stroke=\"#ca8a04\" stroke-width=\"1.3\"/>\n  <text x=\"176\" y=\"114\" font-size=\"10\" fill=\"#b45309\">Ester còn dư</text>\n  <text x=\"176\" y=\"138\" font-size=\"10\" fill=\"#1d4ed8\">Dung dịch acid</text>\n  <!-- Arrow divider -->\n  <line x1=\"280\" y1=\"26\" x2=\"280\" y2=\"195\" stroke=\"#cbd5e1\" stroke-dasharray=\"5 5\" stroke-width=\"1.5\"/>\n  <!-- Tube 2: NaOH -->\n  <text x=\"415\" y=\"26\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"var(--svg-text)\">Ống 2: + NaOH (30%)</text>\n  <text x=\"415\" y=\"42\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"var(--svg-muted)\">Đun cách thủy 65–70°C, 5 phút</text>\n  <rect x=\"335\" y=\"88\" width=\"160\" height=\"90\" rx=\"8\" fill=\"#e0f2fe\" fill-opacity=\"0.45\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <text x=\"415\" y=\"196\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#047857\">Đồng nhất 1 lớp (xà phòng hóa 1 chiều)</text>\n  <rect x=\"392\" y=\"56\" width=\"46\" height=\"106\" rx=\"22\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2.4\"/>\n  <!-- Homogeneous layer -->\n  <path d=\"M393.5 104 L436.5 104 L436.5 140 A21.5 21.5 0 0 1 393.5 140 Z\" fill=\"#6ee7b7\" opacity=\"0.72\"/>\n  <text x=\"446\" y=\"128\" font-size=\"10\" fill=\"#047857\">CH₃COONa</text>\n  <text x=\"446\" y=\"142\" font-size=\"10\" fill=\"#047857\">+ C₂H₅OH</text>\n</svg>", "saponification_fat": "<svg viewBox=\"0 0 560 210\" class=\"lab-svg\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Quy trình điều chế xà phòng từ chất béo\">\n  <rect x=\"0\" y=\"0\" width=\"560\" height=\"210\" rx=\"14\" fill=\"var(--svg-bg)\"/>\n  <!-- Step 1 -->\n  <g transform=\"translate(18,22)\">\n    <rect x=\"0\" y=\"0\" width=\"158\" height=\"166\" rx=\"10\" fill=\"var(--card)\" stroke=\"#cbd5e1\" stroke-width=\"1.3\"/>\n    <text x=\"79\" y=\"20\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f766e\">Bước 1: Đun &amp; khuấy</text>\n    <!-- Porcelain bowl -->\n    <path d=\"M34 90 Q34 128 79 128 Q124 128 124 90 Z\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"2\"/>\n    <ellipse cx=\"79\" cy=\"90\" rx=\"45\" ry=\"9\" fill=\"#fef3c7\" stroke=\"#475569\" stroke-width=\"2\"/>\n    <!-- Stirring rod -->\n    <line x1=\"94\" y1=\"42\" x2=\"72\" y2=\"108\" stroke=\"#0284c7\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <!-- Flame -->\n    <path d=\"M79 131 C73 140 73 146 79 149 C85 146 85 140 79 131 Z\" fill=\"#f59e0b\"/>\n    <text x=\"79\" y=\"160\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--svg-muted)\">Dầu/mỡ + NaOH 40% (~30 phút)</text>\n  </g>\n  <!-- Arrow 1 -->\n  <path d=\"M181 105 L197 105\" stroke=\"#0f766e\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n  <path d=\"M192 99 L199 105 L192 111\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n  <!-- Step 2 -->\n  <g transform=\"translate(203,22)\">\n    <rect x=\"0\" y=\"0\" width=\"154\" height=\"166\" rx=\"10\" fill=\"var(--card)\" stroke=\"#cbd5e1\" stroke-width=\"1.3\"/>\n    <text x=\"77\" y=\"20\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0284c7\">Bước 2: Thêm NaCl bão hòa</text>\n    <path d=\"M32 90 Q32 128 77 128 Q122 128 122 90 Z\" fill=\"#e0f2fe\" stroke=\"#475569\" stroke-width=\"2\"/>\n    <ellipse cx=\"77\" cy=\"90\" rx=\"45\" ry=\"9\" fill=\"#f0f9ff\" stroke=\"#475569\" stroke-width=\"2\"/>\n    <!-- Pouring NaCl -->\n    <path d=\"M52 46 L70 46 L77 82\" fill=\"none\" stroke=\"#0ea5e9\" stroke-width=\"3\" stroke-dasharray=\"4 3\"/>\n    <text x=\"86\" y=\"48\" font-size=\"9.5\" font-weight=\"600\" fill=\"#0284c7\">+ dd NaCl bh</text>\n    <text x=\"77\" y=\"146\" text-anchor=\"middle\" font-size=\"9.8\" fill=\"var(--svg-muted)\">Giảm độ tan của xà phòng</text>\n    <text x=\"77\" y=\"160\" text-anchor=\"middle\" font-size=\"9.8\" fill=\"var(--svg-muted)\">(hiện tượng muối hóa)</text>\n  </g>\n  <!-- Arrow 2 -->\n  <path d=\"M362 105 L378 105\" stroke=\"#0f766e\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n  <path d=\"M373 99 L380 105 L373 111\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n  <!-- Step 3 -->\n  <g transform=\"translate(384,22)\">\n    <rect x=\"0\" y=\"0\" width=\"158\" height=\"166\" rx=\"10\" fill=\"var(--card)\" stroke=\"#cbd5e1\" stroke-width=\"1.3\"/>\n    <text x=\"79\" y=\"20\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#047857\">Bước 3: Tách lớp</text>\n    <rect x=\"44\" y=\"54\" width=\"70\" height=\"78\" rx=\"8\" fill=\"#bfdbfe\" stroke=\"#475569\" stroke-width=\"2\"/>\n    <!-- Floating soap cake -->\n    <rect x=\"46\" y=\"58\" width=\"66\" height=\"24\" rx=\"5\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"1.4\"/>\n    <text x=\"79\" y=\"74\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#854d0e\">Xà phòng rắn</text>\n    <text x=\"79\" y=\"108\" text-anchor=\"middle\" font-size=\"9.2\" fill=\"#1e3a8a\">Glycerol + NaCl</text>\n    <text x=\"79\" y=\"120\" text-anchor=\"middle\" font-size=\"9.2\" fill=\"#1e3a8a\">+ NaOH dư</text>\n    <text x=\"79\" y=\"148\" text-anchor=\"middle\" font-size=\"9.8\" fill=\"var(--svg-muted)\">Xà phòng nổi lên trên,</text>\n    <text x=\"79\" y=\"160\" text-anchor=\"middle\" font-size=\"9.8\" fill=\"var(--svg-muted)\">dễ vớt và ép bánh</text>\n  </g>\n</svg>", "soap_micelle": "<svg viewBox=\"0 0 560 205\" class=\"lab-svg\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Cấu tạo phân tử xà phòng và cơ chế tạo micelle tẩy dầu mỡ\">\n  <rect x=\"0\" y=\"0\" width=\"560\" height=\"205\" rx=\"14\" fill=\"var(--svg-bg)\"/>\n  <!-- Left: Single soap molecule -->\n  <text x=\"145\" y=\"28\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"var(--svg-text)\">Cấu tạo 1 phân tử xà phòng (RCOONa)</text>\n  <!-- Hydrophobic zig-zag tail -->\n  <path d=\"M40 100 L56 88 L72 108 L88 88 L104 108 L120 88 L136 108 L152 88 L168 100\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <!-- Hydrophilic head -->\n  <circle cx=\"192\" cy=\"100\" r=\"24\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2.5\"/>\n  <text x=\"192\" y=\"97\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#fff\">COO⁻</text>\n  <text x=\"192\" y=\"110\" text-anchor=\"middle\" font-size=\"9\" fill=\"#e0f2fe\">Na⁺</text>\n  <!-- Brackets & labels -->\n  <line x1=\"40\" y1=\"126\" x2=\"166\" y2=\"126\" stroke=\"#d97706\" stroke-width=\"2\"/>\n  <text x=\"103\" y=\"144\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"#b45309\">Đuôi kị nước (ưa dầu mỡ)</text>\n  <text x=\"103\" y=\"159\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--svg-muted)\">Gốc hydrocarbon mạch dài (C₁₅, C₁₇)</text>\n  <text x=\"200\" y=\"144\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"#0369a1\">Đầu ưa nước</text>\n  <text x=\"200\" y=\"159\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--svg-muted)\">Nhóm phân cực</text>\n  <line x1=\"276\" y1=\"22\" x2=\"276\" y2=\"188\" stroke=\"#cbd5e1\" stroke-dasharray=\"5 5\" stroke-width=\"1.5\"/>\n  <!-- Right: Micelle around grease droplet -->\n  <text x=\"418\" y=\"28\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"var(--svg-text)\">Cơ chế nhũ hóa (hạt Micelle)</text>\n  <g transform=\"translate(418,108)\">\n    <!-- Grease droplet -->\n    <circle cx=\"0\" cy=\"0\" r=\"28\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"2\"/>\n    <text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#854d0e\">Dầu mỡ</text>\n    <!-- 10 radial molecules -->\n    <g stroke=\"#d97706\" stroke-width=\"2.6\">\n      <line x1=\"26\" y1=\"0\" x2=\"50\" y2=\"0\"/><circle cx=\"56\" cy=\"0\" r=\"7\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"1.5\"/>\n      <line x1=\"-26\" y1=\"0\" x2=\"-50\" y2=\"0\"/><circle cx=\"-56\" cy=\"0\" r=\"7\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"1.5\"/>\n      <line x1=\"0\" y1=\"26\" x2=\"0\" y2=\"50\"/><circle cx=\"0\" cy=\"56\" r=\"7\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"1.5\"/>\n      <line x1=\"0\" y1=\"-26\" x2=\"0\" y2=\"-50\"/><circle cx=\"0\" cy=\"-56\" r=\"7\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"1.5\"/>\n      <line x1=\"18\" y1=\"18\" x2=\"35\" y2=\"35\"/><circle cx=\"40\" cy=\"40\" r=\"7\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"1.5\"/>\n      <line x1=\"-18\" y1=\"18\" x2=\"-35\" y2=\"35\"/><circle cx=\"-40\" cy=\"40\" r=\"7\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"1.5\"/>\n      <line x1=\"18\" y1=\"-18\" x2=\"35\" y2=\"-35\"/><circle cx=\"40\" cy=\"-40\" r=\"7\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"1.5\"/>\n      <line x1=\"-18\" y1=\"-18\" x2=\"-35\" y2=\"-35\"/><circle cx=\"-40\" cy=\"-40\" r=\"7\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"1.5\"/>\n    </g>\n  </g>\n  <text x=\"418\" y=\"189\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--svg-muted)\">Đuôi kị nước cắm vào dầu • Đầu ưa nước hướng ra nước → cuốn trôi vết bẩn</text>\n</svg>"};
+const QUESTIONS = [{"id": "e_m_01", "topic": "ester", "type": "mcq", "level": "Biết", "q": "Công thức tổng quát của ester no, đơn chức, mạch hở là:", "opts": ["C<sub>n</sub>H<sub>2n−2</sub>O<sub>2</sub> (n ≥ 2)", "C<sub>n</sub>H<sub>2n+2</sub>O<sub>2</sub> (n ≥ 2)", "C<sub>n</sub>H<sub>2n</sub>O (n ≥ 2)", "C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub> (n ≥ 2)"], "ans": 3, "exp": "Ester no, đơn chức, mạch hở có 1 liên kết đôi C=O trong nhóm –COO– (k = 1), không có liên kết π khác nên công thức phân tử là C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub> (n ≥ 2, nhỏ nhất là HCOOCH<sub>3</sub>)."}, {"id": "e_m_02", "topic": "ester", "type": "mcq", "level": "Biết", "q": "Khi thay thế nhóm –OH ở nhóm carboxyl (–COOH) của carboxylic acid bằng nhóm –OR’ thì thu được hợp chất thuộc loại nào?", "opts": ["Alcohol", "Ester", "Aldehyde", "Ketone"], "ans": 1, "exp": "Định nghĩa ester: khi thay thế nhóm –OH trong nhóm –COOH của carboxylic acid bằng nhóm –OR’ (với R’ là gốc hydrocarbon), ta thu được ester có dạng RCOOR’."}, {"id": "e_m_03", "topic": "ester", "type": "mcq", "level": "Biết", "q": "Chất nào sau đây là ester?", "opts": ["CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>", "CH<sub>3</sub>COOH", "C<sub>2</sub>H<sub>5</sub>OH", "CH<sub>3</sub>CHO"], "ans": 0, "exp": "CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> (ethyl acetate) chứa nhóm chức ester –COO– liên kết với gốc hydrocarbon. Ba chất còn lại lần lượt là carboxylic acid, alcohol và aldehyde."}, {"id": "e_m_04", "topic": "ester", "type": "mcq", "level": "Biết", "q": "Tên gọi theo danh pháp quốc tế (GDPT 2018) của ester CH<sub>3</sub>COOCH<sub>3</sub> là:", "opts": ["Ethyl formate", "Ethyl acetate", "Methyl acetate", "Methyl propanoate"], "ans": 2, "exp": "Tên ester = tên gốc R’ (methyl: –CH<sub>3</sub>) + tên gốc carboxylate RCOO<sup>−</sup> (acetate: CH<sub>3</sub>COO<sup>−</sup>) → methyl acetate."}, {"id": "e_m_05", "topic": "ester", "type": "mcq", "level": "Biết", "q": "Công thức cấu tạo thu gọn của ethyl formate là:", "opts": ["CH<sub>3</sub>COOCH<sub>3</sub>", "HCOOC<sub>2</sub>H<sub>5</sub>", "CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>", "HCOOCH<sub>3</sub>"], "ans": 1, "exp": "Formate là gốc của formic acid (HCOO–), ethyl là gốc –C<sub>2</sub>H<sub>5</sub>. Ghép lại được HCOOC<sub>2</sub>H<sub>5</sub>."}, {"id": "e_m_06", "topic": "ester", "type": "mcq", "level": "Hiểu", "q": "Số đồng phân ester ứng với công thức phân tử C<sub>3</sub>H<sub>6</sub>O<sub>2</sub> là:", "opts": ["2", "3", "4", "1"], "ans": 0, "exp": "C<sub>3</sub>H<sub>6</sub>O<sub>2</sub> có đúng 2 đồng phân ester: HCOOC<sub>2</sub>H<sub>5</sub> (ethyl formate) và CH<sub>3</sub>COOCH<sub>3</sub> (methyl acetate)."}, {"id": "e_m_07", "topic": "ester", "type": "mcq", "level": "Hiểu", "q": "Số đồng phân cấu tạo ester ứng với công thức phân tử C<sub>4</sub>H<sub>8</sub>O<sub>2</sub> là:", "opts": ["2", "3", "4", "5"], "ans": 2, "exp": "4 đồng phân ester của C<sub>4</sub>H<sub>8</sub>O<sub>2</sub>: HCOOCH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>, HCOOCH(CH<sub>3</sub>)<sub>2</sub>, CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>, C<sub>2</sub>H<sub>5</sub>COOCH<sub>3</sub>."}, {"id": "e_m_08", "topic": "ester", "type": "mcq", "level": "Biết", "q": "Ester nào sau đây có mùi thơm đặc trưng của chuối chín?", "opts": ["Benzyl acetate", "Ethyl butyrate", "Isoamyl acetate", "Methyl salicylate"], "ans": 2, "exp": "Isoamyl acetate (CH<sub>3</sub>COOCH<sub>2</sub>CH<sub>2</sub>CH(CH<sub>3</sub>)<sub>2</sub>) có mùi chuối chín. Benzyl acetate có mùi hoa nhài, ethyl butyrate mùi dứa chín."}, {"id": "e_m_09", "topic": "ester", "type": "mcq", "level": "Biết", "q": "Ester có mùi thơm hoa nhài là:", "opts": ["Isoamyl acetate", "Benzyl acetate", "Methyl formate", "Ethyl propionate"], "ans": 1, "exp": "Benzyl acetate (CH<sub>3</sub>COOCH<sub>2</sub>C<sub>6</sub>H<sub>5</sub>) được dùng trong nước hoa và hương liệu vì có mùi hoa nhài."}, {"id": "e_m_10", "topic": "ester", "type": "mcq", "level": "Hiểu", "q": "Sắp xếp các chất sau theo thứ tự nhiệt độ sôi tăng dần: (1) CH<sub>3</sub>COOCH<sub>3</sub>, (2) C<sub>3</sub>H<sub>7</sub>OH, (3) C<sub>2</sub>H<sub>5</sub>COOH.", "opts": ["(1) &lt; (2) &lt; (3)", "(2) &lt; (1) &lt; (3)", "(3) &lt; (2) &lt; (1)", "(1) &lt; (3) &lt; (2)"], "ans": 0, "exp": "Cả ba đều có M ≈ 74 (ester) / 60 (alcohol) / 74 (acid). Giữa các phân tử ester không có liên kết hydrogen → sôi thấp nhất (57 °C). Alcohol tạo liên kết hydrogen yếu hơn acid → C<sub>3</sub>H<sub>7</sub>OH (97 °C) &lt; C<sub>2</sub>H<sub>5</sub>COOH (141 °C)."}, {"id": "e_m_11", "topic": "ester", "type": "mcq", "level": "Hiểu", "q": "Vì sao ester thường ít tan trong nước và có nhiệt độ sôi thấp hơn carboxylic acid có cùng số nguyên tử carbon?", "opts": ["Do ester có khối lượng phân tử rất nhỏ", "Do phân tử ester không chứa nguyên tử oxygen", "Do ester tạo liên kết ion bền với nước", "Do các phân tử ester không tạo được liên kết hydrogen với nhau"], "ans": 3, "exp": "Ester không có nguyên tử H gắn với nguyên tử có độ âm điện lớn (như O, N), nên giữa các phân tử ester không tồn tại liên kết hydrogen liên phân tử, đồng thời tương tác với nước rất yếu."}, {"id": "e_m_12", "topic": "ester", "type": "mcq", "level": "Biết", "q": "Trong công nghiệp, ester methyl methacrylate được trùng hợp để sản xuất vật liệu nào?", "opts": ["Cao su buna", "Tơ nilon-6,6", "Thủy tinh hữu cơ (PMMA)", "Nhựa PVC"], "ans": 2, "exp": "Methyl methacrylate (CH<sub>2</sub>=C(CH<sub>3</sub>)COOCH<sub>3</sub>) trùng hợp tạo poly(methyl methacrylate) – viết tắt PMMA, còn gọi là thủy tinh hữu cơ (plexiglas)."}, {"id": "e_m_13", "topic": "ester", "type": "mcq", "level": "Biết", "q": "Phản ứng thủy phân ester trong dung dịch kiềm (NaOH, KOH) khi đun nóng gọi là phản ứng:", "opts": ["Ester hóa", "Xà phòng hóa", "Hydrogen hóa", "Trùng ngưng"], "ans": 1, "exp": "Thủy phân ester trong môi trường kiềm là phản ứng một chiều, được gọi là phản ứng xà phòng hóa."}, {"id": "e_m_14", "topic": "ester", "type": "mcq", "level": "Biết", "q": "Sản phẩm thu được khi đun nóng ethyl acetate (CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>) với dung dịch NaOH vừa đủ là:", "opts": ["CH<sub>3</sub>COOH và C<sub>2</sub>H<sub>5</sub>OH", "CH<sub>3</sub>COONa và CH<sub>3</sub>OH", "C<sub>2</sub>H<sub>5</sub>COONa và CH<sub>3</sub>OH", "CH<sub>3</sub>COONa và C<sub>2</sub>H<sub>5</sub>OH"], "ans": 3, "exp": "CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> + NaOH → CH<sub>3</sub>COONa (sodium acetate) + C<sub>2</sub>H<sub>5</sub>OH (ethanol)."}, {"id": "e_m_15", "topic": "ester", "type": "mcq", "level": "Biết", "q": "Ester CH<sub>3</sub>COOCH=CH<sub>2</sub> có tên gọi là:", "opts": ["Allyl acetate", "Ethyl acetate", "Vinyl acetate", "Methyl acrylate"], "ans": 2, "exp": "Gốc CH<sub>2</sub>=CH– là vinyl, gốc CH<sub>3</sub>COO– là acetate → CH<sub>3</sub>COOCH=CH<sub>2</sub> là vinyl acetate."}, {"id": "e_m_16", "topic": "ester", "type": "mcq", "level": "Hiểu", "q": "Khi thủy phân vinyl acetate trong dung dịch NaOH đun nóng, sản phẩm hữu cơ thu được là:", "opts": ["CH<sub>3</sub>COONa và CH<sub>3</sub>CHO", "CH<sub>3</sub>COONa và CH<sub>2</sub>=CH–OH", "CH<sub>3</sub>COONa và C<sub>2</sub>H<sub>5</sub>OH", "HCOONa và CH<sub>3</sub>COCH<sub>3</sub>"], "ans": 0, "exp": "Vinyl alcohol (CH<sub>2</sub>=CH–OH) kém bền, chuyển vị ngay thành ethanal/acetaldehyde (CH<sub>3</sub>CHO): CH<sub>3</sub>COOCH=CH<sub>2</sub> + NaOH → CH<sub>3</sub>COONa + CH<sub>3</sub>CHO."}, {"id": "e_m_17", "topic": "ester", "type": "mcq", "level": "Hiểu", "q": "Đun nóng phenyl acetate (CH<sub>3</sub>COOC<sub>6</sub>H<sub>5</sub>) với dung dịch NaOH dư thu được các sản phẩm nào?", "opts": ["CH<sub>3</sub>COONa và C<sub>6</sub>H<sub>5</sub>OH", "CH<sub>3</sub>COONa, C<sub>6</sub>H<sub>5</sub>ONa và H<sub>2</sub>O", "C<sub>6</sub>H<sub>5</sub>COONa và CH<sub>3</sub>OH", "CH<sub>3</sub>COOH và C<sub>6</sub>H<sub>5</sub>ONa"], "ans": 1, "exp": "Phenol (C<sub>6</sub>H<sub>5</sub>OH) sinh ra tác dụng tiếp với NaOH dư tạo muối sodium phenolate và nước: CH<sub>3</sub>COOC<sub>6</sub>H<sub>5</sub> + 2NaOH → CH<sub>3</sub>COONa + C<sub>6</sub>H<sub>5</sub>ONa + H<sub>2</sub>O."}, {"id": "e_m_18", "topic": "ester", "type": "mcq", "level": "Hiểu", "q": "Ester nào sau đây <b>không</b> điều chế được bằng phản ứng ester hóa trực tiếp giữa carboxylic acid và alcohol tương ứng?", "opts": ["Ethyl acetate", "Methyl formate", "Phenyl acetate", "Isoamyl acetate"], "ans": 2, "exp": "Phenol không tham gia phản ứng ester hóa trực tiếp với acetic acid. Để điều chế phenyl acetate người ta dùng acetic anhydride: (CH<sub>3</sub>CO)<sub>2</sub>O + C<sub>6</sub>H<sub>5</sub>OH → CH<sub>3</sub>COOC<sub>6</sub>H<sub>5</sub> + CH<sub>3</sub>COOH."}, {"id": "e_m_19", "topic": "ester", "type": "mcq", "level": "Hiểu", "q": "Trong phản ứng ester hóa giữa CH<sub>3</sub>COOH và C<sub>2</sub>H<sub>5</sub>OH (có đánh dấu đồng vị <sup>18</sup>O trong C<sub>2</sub>H<sub>5</sub><sup>18</sup>OH), nguyên tử <sup>18</sup>O sẽ nằm ở đâu?", "opts": ["Chỉ trong phân tử H<sub>2</sub>O", "Trong phân tử CH<sub>3</sub>CO<sup>18</sup>OC<sub>2</sub>H<sub>5</sub>", "Chia đều cho cả ester và nước", "Chỉ còn lại ở H<sub>2</sub>SO<sub>4</sub>"], "ans": 1, "exp": "Trong cơ chế ester hóa, nhóm –OH bị tách ra từ carboxylic acid và nguyên tử –H bị tách ra từ alcohol → nguyên tử <sup>18</sup>O của alcohol đi vào cầu nối ester (CH<sub>3</sub>–CO–<sup>18</sup>O–C<sub>2</sub>H<sub>5</sub>)."}, {"id": "e_m_20", "topic": "ester", "type": "mcq", "level": "Hiểu", "q": "Cho sơ đồ thí nghiệm điều chế ethyl acetate như hình vẽ. Vai trò của dung dịch NaCl bão hòa trong ống nghiệm B là gì?", "opts": ["Trung hòa hoàn toàn ethanol dư", "Làm chất xúc tác cho phản ứng tạo ester", "Tăng khối lượng riêng lớp nước, làm giảm độ tan của ester để tách lớp rõ hơn", "Phản ứng hóa học tạo kết tủa ethyl acetate"], "ans": 2, "exp": "NaCl bão hòa giúp giảm độ tan của ethyl acetate trong nước và tăng khối lượng riêng lớp nước bên dưới, làm ester nổi lên trên thành lớp màu vàng nhạt dễ tách.", "svg": "esterification"}, {"id": "e_m_21", "topic": "ester", "type": "mcq", "level": "Biết", "q": "Trong thí nghiệm điều chế ethyl acetate (hình trên), H<sub>2</sub>SO<sub>4</sub> đặc có vai trò là:", "opts": ["Chỉ làm chất oxi hóa", "Vừa làm chất xúc tác, vừa hút nước để dịch chuyển cân bằng theo chiều thuận", "Làm giảm nhiệt độ sôi của ester", "Trung hòa acetic acid dư"], "ans": 1, "exp": "Phản ứng ester hóa là thuận nghịch sinh ra H<sub>2</sub>O. H<sub>2</sub>SO<sub>4</sub> đặc vừa xúc tác tăng tốc độ phản ứng, vừa hút nước giúp cân bằng chuyển dịch sang phải (tăng hiệu suất).", "svg": "esterification"}, {"id": "e_m_22", "topic": "ester", "type": "mcq", "level": "Hiểu", "q": "Quan sát thí nghiệm so sánh thủy phân ethyl acetate ở hai ống nghiệm (hình bên). Vì sao ống 2 trở thành dung dịch đồng nhất sau khi đun?", "opts": ["Vì NaOH phản ứng một chiều chuyển ester thành muối và alcohol đều tan trong nước", "Vì NaOH làm bay hơi hết ethyl acetate", "Vì ethyl acetate tan tốt trong nước lạnh", "Vì sinh ra khí CO<sub>2</sub> khuấy trộn dung dịch"], "ans": 0, "exp": "Trong môi trường NaOH, phản ứng xà phòng hóa diễn ra một chiều, tiêu thụ hết ester không tan và tạo CH<sub>3</sub>COONa + C<sub>2</sub>H<sub>5</sub>OH đều tan hoàn toàn trong nước → dung dịch đồng nhất.", "svg": "saponification_ester"}, {"id": "e_m_23", "topic": "ester", "type": "mcq", "level": "Hiểu", "q": "Ester X có công thức CH<sub>2</sub>=CHCOOCH<sub>3</sub>. Phản ứng hóa học nào sau đây <b>không</b> xảy ra với X?", "opts": ["Làm mất màu dung dịch Br<sub>2</sub>", "Thủy phân trong dung dịch NaOH", "Phản ứng trùng hợp", "Phản ứng với thuốc thử Tollens tạo Ag"], "ans": 3, "exp": "Methyl acrylate (CH<sub>2</sub>=CHCOOCH<sub>3</sub>) có liên kết đôi C=C nên cộng Br<sub>2</sub>, trùng hợp và thủy phân được trong NaOH; nhưng không có nhóm –CHO hay gốc formate HCOO– nên không tráng bạc."}, {"id": "e_m_24", "topic": "ester", "type": "mcq", "level": "Vận dụng", "q": "Chất nào sau đây có thể vừa làm mất màu dung dịch Br<sub>2</sub>, vừa tham gia phản ứng tráng bạc (thuốc thử Tollens)?", "opts": ["HCOOC<sub>2</sub>H<sub>5</sub>", "CH<sub>3</sub>COOCH=CH<sub>2</sub>", "HCOOCH<sub>2</sub>–CH=CH<sub>2</sub>", "CH<sub>2</sub>=CHCOOCH<sub>3</sub>"], "ans": 2, "exp": "Allyl formate (HCOOCH<sub>2</sub>–CH=CH<sub>2</sub>) vừa có đầu formate H–COO– (tham gia phản ứng tráng bạc) vừa có nối đôi C=C (làm mất màu dung dịch Br<sub>2</sub>)."}, {"id": "e_m_25", "topic": "ester", "type": "mcq", "level": "Vận dụng", "q": "Đun nóng 14,8 gam methyl acetate (CH<sub>3</sub>COOCH<sub>3</sub>) với dung dịch NaOH dư. Sau khi phản ứng hoàn toàn, khối lượng muối CH<sub>3</sub>COONa thu được là:", "opts": ["16,4 gam", "14,8 gam", "13,6 gam", "8,2 gam"], "ans": 0, "exp": "n<sub>ester</sub> = 14,8 / 74 = 0,2 mol → n<sub>CH3COONa</sub> = 0,2 mol → m = 0,2 × 82 = 16,4 gam."}, {"id": "e_m_26", "topic": "ester", "type": "mcq", "level": "Vận dụng", "q": "Đun 6,0 gam CH<sub>3</sub>COOH với 6,9 gam C<sub>2</sub>H<sub>5</sub>OH (xúc tác H<sub>2</sub>SO<sub>4</sub> đặc). Biết hiệu suất phản ứng ester hóa đạt 60%. Khối lượng ethyl acetate thu được là:", "opts": ["8,80 gam", "5,28 gam", "7,92 gam", "4,40 gam"], "ans": 1, "exp": "n<sub>CH3COOH</sub> = 6,0/60 = 0,10 mol; n<sub>C2H5OH</sub> = 6,9/46 = 0,15 mol → tính theo acid (thiếu). n<sub>ester</sub> = 0,10 × 60% = 0,06 mol → m = 0,06 × 88 = 5,28 gam."}, {"id": "e_m_27", "topic": "ester", "type": "mcq", "level": "Vận dụng", "q": "Thủy phân hoàn toàn 4,3 gam vinyl acetate (CH<sub>3</sub>COOCH=CH<sub>2</sub>) trong dung dịch NaOH đun nóng thu được khối lượng aldehyde (CH<sub>3</sub>CHO) là:", "opts": ["1,1 gam", "4,1 gam", "3,2 gam", "2,2 gam"], "ans": 3, "exp": "n<sub>vinyl acetate</sub> = 4,3 / 86 = 0,05 mol → n<sub>CH3CHO</sub> = 0,05 mol → m<sub>CH3CHO</sub> = 0,05 × 44 = 2,2 gam."}, {"id": "e_m_28", "topic": "ester", "type": "mcq", "level": "Vận dụng", "q": "Cho 10,0 gam methyl methacrylate (CH<sub>2</sub>=C(CH<sub>3</sub>)COOCH<sub>3</sub>) tác dụng vừa đủ với dung dịch Br<sub>2</sub>. Khối lượng Br<sub>2</sub> đã phản ứng là:", "opts": ["8,0 gam", "16,0 gam", "32,0 gam", "10,0 gam"], "ans": 1, "exp": "M<sub>MMA</sub> = 100 g/mol → n<sub>MMA</sub> = 0,1 mol. Mỗi phân tử MMA có 1 liên kết đôi C=C nên phản ứng tỉ lệ 1:1 với Br<sub>2</sub> → m<sub>Br2</sub> = 0,1 × 160 = 16,0 gam."}, {"id": "e_m_29", "topic": "ester", "type": "mcq", "level": "Vận dụng", "q": "Để điều chế 19,5 gam isoamyl acetate (M = 130) bằng phản ứng ester hóa giữa acetic acid và isoamyl alcohol với hiệu suất 75%, khối lượng acetic acid tối thiểu cần dùng là:", "opts": ["9,0 gam", "12,0 gam", "16,0 gam", "6,75 gam"], "ans": 1, "exp": "n<sub>ester</sub> = 19,5 / 130 = 0,15 mol. Vì H = 75% → n<sub>acid cần</sub> = 0,15 / 0,75 = 0,20 mol → m<sub>CH3COOH</sub> = 0,20 × 60 = 12,0 gam."}, {"id": "e_m_30", "topic": "ester", "type": "mcq", "level": "Vận dụng", "q": "Thể tích dung dịch NaOH 1M tối thiểu cần dùng để phản ứng hoàn toàn với 13,6 gam phenyl acetate (CH<sub>3</sub>COOC<sub>6</sub>H<sub>5</sub>, M = 136) là:", "opts": ["100 mL", "150 mL", "200 mL", "250 mL"], "ans": 2, "exp": "n<sub>phenyl acetate</sub> = 13,6 / 136 = 0,1 mol. Ester của phenol tác dụng với NaOH theo tỉ lệ 1 : 2 → n<sub>NaOH</sub> = 0,2 mol → V = 0,2 / 1 = 0,2 L = 200 mL."}, {"id": "e_m_31", "topic": "ester", "type": "mcq", "level": "Vận dụng", "q": "Đun nóng 15,0 gam benzyl acetate (M = 150) với dung dịch NaOH dư. Sau phản ứng hoàn toàn thu được khối lượng benzyl alcohol (C<sub>6</sub>H<sub>5</sub>CH<sub>2</sub>OH) là:", "opts": ["10,8 gam", "9,4 gam", "8,2 gam", "12,4 gam"], "ans": 0, "exp": "n<sub>benzyl acetate</sub> = 15,0 / 150 = 0,1 mol. CH<sub>3</sub>COOCH<sub>2</sub>C<sub>6</sub>H<sub>5</sub> + NaOH → CH<sub>3</sub>COONa + C<sub>6</sub>H<sub>5</sub>CH<sub>2</sub>OH (tỉ lệ 1:1) → m = 0,1 × 108 = 10,8 gam."}, {"id": "e_m_32", "topic": "ester", "type": "mcq", "level": "Hiểu", "q": "Ester X có công thức phân tử C<sub>3</sub>H<sub>6</sub>O<sub>2</sub> và tham gia được phản ứng với thuốc thử Tollens (tráng bạc). Tên gọi của X là:", "opts": ["Methyl acetate", "Ethyl formate", "Methyl formate", "Ethyl acetate"], "ans": 1, "exp": "Ester C<sub>3</sub>H<sub>6</sub>O<sub>2</sub> có 2 đồng phân là HCOOC<sub>2</sub>H<sub>5</sub> (ethyl formate) và CH<sub>3</sub>COOCH<sub>3</sub> (methyl acetate). Chỉ ethyl formate có gốc HCOO– nên mới tham gia phản ứng tráng bạc."}, {"id": "e_m_33", "topic": "ester", "type": "mcq", "level": "Hiểu", "q": "Cặp chất nào sau đây khi thủy phân trong dung dịch NaOH đun nóng đều cho cùng một muối carboxylate?", "opts": ["HCOOCH<sub>3</sub> và CH<sub>3</sub>COOCH<sub>3</sub>", "CH<sub>3</sub>COOCH<sub>3</sub> và C<sub>2</sub>H<sub>5</sub>COOCH<sub>3</sub>", "CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> và CH<sub>3</sub>COOCH=CH<sub>2</sub>", "HCOOC<sub>2</sub>H<sub>5</sub> và CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>"], "ans": 2, "exp": "Cả ethyl acetate (CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>) và vinyl acetate (CH<sub>3</sub>COOCH=CH<sub>2</sub>) đều có gốc acyl CH<sub>3</sub>COO– nên khi thủy phân trong NaOH đều thu được muối CH<sub>3</sub>COONa."}, {"id": "e_m_34", "topic": "ester", "type": "mcq", "level": "Vận dụng", "q": "Xà phòng hóa hoàn toàn 8,8 gam ester X (C<sub>4</sub>H<sub>8</sub>O<sub>2</sub>) bằng dung dịch NaOH vừa đủ, thu được 9,6 gam muối khan. Công thức cấu tạo thu gọn của X là:", "opts": ["HCOOCH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>", "CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>", "CH<sub>3</sub>CH<sub>2</sub>COOCH<sub>3</sub>", "HCOOCH(CH<sub>3</sub>)<sub>2</sub>"], "ans": 2, "exp": "n<sub>X</sub> = 8,8 / 88 = 0,1 mol → M<sub>RCOONa</sub> = 9,6 / 0,1 = 96 → M<sub>R</sub> = 96 − 67 = 29 (gốc –C<sub>2</sub>H<sub>5</sub>). Vậy X là CH<sub>3</sub>CH<sub>2</sub>COOCH<sub>3</sub> (methyl propanoate)."}, {"id": "e_tf_01", "topic": "ester", "type": "tf", "level": "Hiểu", "q": "Benzyl acetate là một ester có hương thơm tự nhiên, thường được dùng trong công nghiệp nước hoa. Xét tính đúng/sai của các phát biểu sau về benzyl acetate:", "items": [{"t": "Công thức cấu tạo thu gọn của benzyl acetate là CH<sub>3</sub>COOCH<sub>2</sub>C<sub>6</sub>H<sub>5</sub>.", "a": true}, {"t": "Benzyl acetate có mùi thơm đặc trưng của hoa nhài.", "a": true}, {"t": "Khi đun nóng benzyl acetate với dung dịch NaOH dư, tỉ lệ mol phản ứng giữa ester và NaOH là 1 : 2.", "a": false}, {"t": "Có thể điều chế trực tiếp benzyl acetate từ acetic acid và benzyl alcohol (xúc tác H<sub>2</sub>SO<sub>4</sub> đặc, đun nóng).", "a": true}], "exp": "a) Đúng. b) Đúng (mùi hoa nhài). c) Sai vì benzyl acetate là ester của alcohol (benzyl alcohol), không phải của phenol, nên phản ứng với NaOH theo tỉ lệ 1 : 1 tạo CH<sub>3</sub>COONa + C<sub>6</sub>H<sub>5</sub>CH<sub>2</sub>OH. d) Đúng."}, {"id": "e_tf_02", "topic": "ester", "type": "tf", "level": "Hiểu", "q": "Trong phòng thí nghiệm, tiến hành điều chế ethyl acetate theo sơ đồ hình bên. Xét các nhận định sau:", "items": [{"t": "Chất lỏng thu được ở lớp trên trong ống nghiệm B có màu vàng nhạt và nhẹ hơn nước.", "a": true}, {"t": "Nếu thay dung dịch NaCl bão hòa bằng nước cất thì hiệu quả tách lớp ester sẽ giảm đi.", "a": true}, {"t": "Phản ứng xảy ra trong ống nghiệm A là phản ứng một chiều.", "a": false}, {"t": "Ống dẫn hơi được làm dài và nhúng ống nghiệm B vào cốc nước lạnh nhằm giúp hơi ester ngưng tụ tốt hơn.", "a": true}], "exp": "a) Đúng. b) Đúng vì NaCl bão hòa giúp tăng khối lượng riêng lớp nước và giảm độ tan của ethyl acetate. c) Sai vì phản ứng ester hóa là thuận nghịch (⇌). d) Đúng.", "svg": "esterification"}, {"id": "e_tf_03", "topic": "ester", "type": "tf", "level": "Hiểu", "q": "Xét tính chất vật lí và hóa học của các ester no, đơn chức, mạch hở:", "items": [{"t": "Công thức phân tử tổng quát là C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub> với n ≥ 2.", "a": true}, {"t": "Đốt cháy hoàn toàn luôn thu được số mol CO<sub>2</sub> bằng số mol H<sub>2</sub>O.", "a": true}, {"t": "Tất cả các ester no, đơn chức, mạch hở đều tham gia phản ứng tráng bạc.", "a": false}, {"t": "Nhiệt độ sôi của methyl acetate thấp hơn nhiệt độ sôi của acetic acid.", "a": true}], "exp": "a) Đúng. b) Đúng vì C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub> cháy cho n CO<sub>2</sub> và n H<sub>2</sub>O. c) Sai, chỉ ester của formic acid (HCOOR’) mới có phản ứng tráng bạc. d) Đúng (57 °C &lt; 118 °C)."}, {"id": "e_tf_04", "topic": "ester", "type": "tf", "level": "Vận dụng", "q": "Cho các ester sau: vinyl acetate (CH<sub>3</sub>COOCH=CH<sub>2</sub>), methyl acrylate (CH<sub>2</sub>=CHCOOCH<sub>3</sub>) và methyl methacrylate (CH<sub>2</sub>=C(CH<sub>3</sub>)COOCH<sub>3</sub>):", "items": [{"t": "Cả ba ester trên đều có thể làm mất màu dung dịch bromine.", "a": true}, {"t": "Thủy phân hoàn toàn vinyl acetate trong dung dịch NaOH đun nóng thu được ethyl alcohol.", "a": false}, {"t": "Poly(methyl methacrylate) được dùng làm thủy tinh hữu cơ.", "a": true}, {"t": "Methyl acrylate và vinyl acetate là đồng phân cấu tạo của nhau.", "a": true}], "exp": "a) Đúng (đều chứa 1 liên kết đôi C=C). b) Sai vì thu được acetaldehyde (CH<sub>3</sub>CHO), không phải ethanol. c) Đúng. d) Đúng (đều có CTPT C<sub>4</sub>H<sub>6</sub>O<sub>2</sub>)."}, {"id": "e_tf_05", "topic": "ester", "type": "tf", "level": "Vận dụng", "q": "Xét hai đồng phân ester có công thức phân tử C<sub>4</sub>H<sub>8</sub>O<sub>2</sub> là ethyl acetate (X) và methyl propanoate (Y):", "items": [{"t": "X có công thức cấu tạo thu gọn là CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>.", "a": true}, {"t": "Thủy phân X và Y trong dung dịch NaOH thu được cùng một alcohol.", "a": false}, {"t": "Số đồng phân ester mạch hở có cùng CTPT với X và Y là 4.", "a": true}, {"t": "Khi đun 8,8 gam Y với NaOH dư thu được 9,6 gam muối khan.", "a": true}], "exp": "a) Đúng. b) Sai: X tạo C<sub>2</sub>H<sub>5</sub>OH, còn Y tạo CH<sub>3</sub>OH. c) Đúng (4 đồng phân ester). d) Đúng: n<sub>Y</sub> = 0,1 mol → m<sub>C2H5COONa</sub> = 0,1 × 96 = 9,6 gam."}, {"id": "e_tf_06", "topic": "ester", "type": "tf", "level": "Hiểu", "q": "Cho thí nghiệm thủy phân ethyl acetate ở hai ống nghiệm (hình minh họa). Xét các phát biểu sau:", "items": [{"t": "Trước khi đun nóng, cả hai ống nghiệm đều xuất hiện 2 lớp chất lỏng.", "a": true}, {"t": "Sau khi đun cách thủy, ống nghiệm chứa NaOH cho hỗn hợp đồng nhất.", "a": true}, {"t": "Trong ống nghiệm chứa H<sub>2</sub>SO<sub>4</sub> loãng, phản ứng thủy phân diễn ra hoàn toàn.", "a": false}, {"t": "Vai trò của H<sub>2</sub>SO<sub>4</sub> loãng ở ống 1 là chất xúc tác cho phản ứng thủy phân.", "a": true}], "exp": "a) Đúng vì ethyl acetate ít tan trong nước. b) Đúng vì xà phòng hóa 1 chiều. c) Sai vì thủy phân trong môi trường acid là thuận nghịch, luôn còn ester dư. d) Đúng.", "svg": "saponification_ester"}, {"id": "e_tf_07", "topic": "ester", "type": "tf", "level": "Vận dụng", "q": "Xét ester của phenol là phenyl acetate (CH<sub>3</sub>COOC<sub>6</sub>H<sub>5</sub>):", "items": [{"t": "Công thức phân tử của phenyl acetate là C<sub>8</sub>H<sub>8</sub>O<sub>2</sub>.", "a": true}, {"t": "Thủy phân hoàn toàn 13,6 gam phenyl acetate cần tối thiểu 0,1 mol NaOH.", "a": false}, {"t": "Sản phẩm thu được khi đun nóng phenyl acetate với NaOH dư gồm CH<sub>3</sub>COONa, C<sub>6</sub>H<sub>5</sub>ONa và H<sub>2</sub>O.", "a": true}, {"t": "Phenyl acetate tan vô hạn trong nước ở nhiệt độ thường.", "a": false}], "exp": "a) Đúng (2+6 = 8 C, 3+5 = 8 H, 2 O). b) Sai: tỉ lệ 1 : 2 nên 0,1 mol cần 0,2 mol NaOH. c) Đúng. d) Sai: hầu như không tan trong nước."}, {"id": "l_m_01", "topic": "lipid", "type": "mcq", "level": "Biết", "q": "Lipid là các hợp chất hữu cơ có trong tế bào sống, có đặc điểm chung nào sau đây?", "opts": ["Tan tốt trong nước, không tan trong dung môi hữu cơ", "Không tan trong nước nhưng tan trong dung môi hữu cơ không phân cực", "Luôn ở trạng thái rắn ở nhiệt độ thường", "Luôn chứa nguyên tố nitrogen trong phân tử"], "ans": 1, "exp": "Lipid không tan trong nước nhưng tan tốt trong các dung môi hữu cơ ít phân cực hoặc không phân cực như ether, benzene, chloroform, xăng dầu."}, {"id": "l_m_02", "topic": "lipid", "type": "mcq", "level": "Biết", "q": "Chất béo là:", "opts": ["Triester của ethylene glycol với các carboxylic acid", "Diester của glycerol với các acid béo", "Triester của glycerol với các acid béo", "Hỗn hợp các hydrocarbon mạch dài"], "ans": 2, "exp": "Chất béo (triglyceride) là triester của glycerol (C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub>) với các acid béo (carboxylic acid đơn chức, mạch dài, thường 12–24C, không phân nhánh)."}, {"id": "l_m_03", "topic": "lipid", "type": "mcq", "level": "Biết", "q": "Loại chất nào sau đây <b>không</b> thuộc nhóm lipid?", "opts": ["Chất béo (triglyceride)", "Sáp (wax)", "Steroid và phospholipid", "Tinh bột (starch)"], "ans": 3, "exp": "Tinh bột thuộc loại carbohydrate (polysaccharide). Lipid gồm chất béo, sáp, steroid, phospholipid,..."}, {"id": "l_m_04", "topic": "lipid", "type": "mcq", "level": "Biết", "q": "Đặc điểm cấu tạo nào sau đây đúng với hầu hết các acid béo tự nhiên?", "opts": ["Đơn chức, mạch không phân nhánh, số nguyên tử C chẵn (12–24C)", "Đa chức, mạch phân nhánh", "Mạch ngắn từ 2 đến 6 nguyên tử C", "Luôn chứa vòng benzene"], "ans": 0, "exp": "Acid béo là monocarboxylic acid có mạch carbon dài (thường từ 12 đến 24 nguyên tử C), không phân nhánh và có số nguyên tử C chẵn."}, {"id": "l_m_05", "topic": "lipid", "type": "mcq", "level": "Biết", "q": "Công thức cấu tạo của palmitic acid là:", "opts": ["C<sub>17</sub>H<sub>35</sub>COOH", "C<sub>17</sub>H<sub>33</sub>COOH", "C<sub>15</sub>H<sub>31</sub>COOH", "C<sub>17</sub>H<sub>31</sub>COOH"], "ans": 2, "exp": "Palmitic acid có 16 nguyên tử C, no: C<sub>15</sub>H<sub>31</sub>COOH. Stearic acid: C<sub>17</sub>H<sub>35</sub>COOH; oleic acid: C<sub>17</sub>H<sub>33</sub>COOH; linoleic acid: C<sub>17</sub>H<sub>31</sub>COOH."}, {"id": "l_m_06", "topic": "lipid", "type": "mcq", "level": "Biết", "q": "Acid béo nào sau đây là acid béo no?", "opts": ["Oleic acid", "Linoleic acid", "Stearic acid", "α-Linolenic acid"], "ans": 2, "exp": "Stearic acid (C<sub>17</sub>H<sub>35</sub>COOH) không có liên kết đôi C=C trong gốc hydrocarbon → acid béo no. Ba acid còn lại đều là acid béo không no."}, {"id": "l_m_07", "topic": "lipid", "type": "mcq", "level": "Biết", "q": "Trong phân tử oleic acid (C<sub>17</sub>H<sub>33</sub>COOH) có bao nhiêu liên kết đôi C=C trong gốc hydrocarbon?", "opts": ["1", "0", "2", "3"], "ans": 0, "exp": "So với acid no C<sub>17</sub>H<sub>35</sub>COOH, oleic acid (C<sub>17</sub>H<sub>33</sub>COOH) thiếu 2 nguyên tử H nên có 1 liên kết đôi C=C (ở vị trí C9–C10, thuộc nhóm omega-9)."}, {"id": "l_m_08", "topic": "lipid", "type": "mcq", "level": "Biết", "q": "Linoleic acid (C<sub>17</sub>H<sub>31</sub>COOH) thuộc nhóm acid béo nào sau đây?", "opts": ["Omega-3", "Omega-6", "Omega-9", "Acid béo no"], "ans": 1, "exp": "Linoleic acid có 2 liên kết đôi C=C, trong đó liên kết đôi đầu tiên tính từ đầu methyl (–CH<sub>3</sub>) nằm giữa C6 và C7 → thuộc nhóm omega-6."}, {"id": "l_m_09", "topic": "lipid", "type": "mcq", "level": "Biết", "q": "Acid béo omega-3 được xác định dựa vào vị trí liên kết đôi C=C đầu tiên ở carbon số mấy tính từ đầu nhóm –CH<sub>3</sub>?", "opts": ["Số 1", "Số 2", "Số 3", "Số 6"], "ans": 2, "exp": "Đánh số từ nguyên tử C của nhóm –CH<sub>3</sub> (đuôi omega), nếu nối đôi đầu tiên nằm giữa C3 và C4 thì gọi là acid béo omega-3 (ví dụ: α-linolenic acid, EPA, DHA)."}, {"id": "l_m_10", "topic": "lipid", "type": "mcq", "level": "Biết", "q": "Nguồn thực phẩm tự nhiên nào sau đây rất giàu acid béo omega-3 (như EPA, DHA)?", "opts": ["Dầu cá biển (cá hồi, cá thu, cá trích)", "Mỡ lợn rán", "Đường mía tinh luyện", "Bột gạo tẻ"], "ans": 0, "exp": "Dầu cá biển giàu EPA và DHA (acid béo omega-3). Các dầu thực vật như dầu đậu nành, dầu mè, dầu hướng dương lại giàu omega-6 (linoleic acid)."}, {"id": "l_m_11", "topic": "lipid", "type": "mcq", "level": "Biết", "q": "Phát biểu nào sau đây đúng về trạng thái của chất béo ở nhiệt độ phòng?", "opts": ["Chất béo chứa chủ yếu gốc acid béo no thường ở thể lỏng", "Chất béo chứa chủ yếu gốc acid béo no thường ở thể rắn", "Mọi triglyceride đều ở thể rắn", "Mọi chất béo động vật đều ở thể lỏng"], "ans": 1, "exp": "Chất béo giàu gốc acid béo no (như mỡ bò, mỡ lợn) sắp xếp chặt nên thường ở thể rắn. Chất béo giàu gốc acid béo không no dạng cis (như dầu thực vật) khó xếp chặt nên thường ở thể lỏng."}, {"id": "l_m_12", "topic": "lipid", "type": "mcq", "level": "Biết", "q": "Phản ứng chuyển hóa dầu thực vật (lỏng) thành bơ thực vật (rắn) trong công nghiệp là phản ứng:", "opts": ["Thủy phân", "Dehydrogen hóa", "Hydrogen hóa (cộng H<sub>2</sub>, xúc tác Ni, t°, p)", "Xà phòng hóa"], "ans": 2, "exp": "Dầu thực vật chứa nhiều gốc acid béo không no (như oleic, linoleic). Khi cộng H<sub>2</sub> (xúc tác Ni, t°, p), các nối đôi C=C biến thành nối đơn tạo chất béo no rắn hơn."}, {"id": "l_m_13", "topic": "lipid", "type": "mcq", "level": "Hiểu", "q": "Tại sao dầu ăn để lâu ngoài không khí bị ôi thiu và có mùi khó chịu?", "opts": ["Do chất béo bị bay hơi mạnh", "Do các liên kết đôi C=C trong chất béo không no bị oxygen không khí oxi hóa chậm", "Do chất béo tự phân hủy thành H<sub>2</sub>", "Do dầu ăn hấp thụ CO<sub>2</sub> tạo muối"], "ans": 1, "exp": "Các gốc acid béo không no chứa nối đôi C=C dễ bị oxi hóa chậm bởi O<sub>2</sub> không khí tạo peroxide, rồi phân hủy thành các aldehyde có mùi hôi khó chịu (hiện tượng ôi thiu)."}, {"id": "l_m_14", "topic": "lipid", "type": "mcq", "level": "Biết", "q": "Khi thủy phân hoàn toàn một triglyceride bất kì trong môi trường acid hoặc kiềm, luôn thu được alcohol nào?", "opts": ["Ethanol", "Methanol", "Ethylene glycol", "Glycerol"], "ans": 3, "exp": "Mọi chất béo đều là triester của glycerol (propane-1,2,3-triol, C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub>), nên thủy phân hoàn toàn luôn giải phóng glycerol."}, {"id": "l_m_15", "topic": "lipid", "type": "mcq", "level": "Hiểu", "q": "Công thức phân tử của triolein là:", "opts": ["C<sub>57</sub>H<sub>104</sub>O<sub>6</sub>", "C<sub>57</sub>H<sub>110</sub>O<sub>6</sub>", "C<sub>51</sub>H<sub>98</sub>O<sub>6</sub>", "C<sub>57</sub>H<sub>98</sub>O<sub>6</sub>"], "ans": 0, "exp": "Triolein là (C<sub>17</sub>H<sub>33</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub> → số C = 3×18 + 3 = 57; số H = 3×33 + 5 = 104; số O = 6 → C<sub>57</sub>H<sub>104</sub>O<sub>6</sub> (M = 884)."}, {"id": "l_m_16", "topic": "lipid", "type": "mcq", "level": "Biết", "q": "Phân tử khối của tristearin ((C<sub>17</sub>H<sub>35</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub>) bằng:", "opts": ["806", "884", "890", "878"], "ans": 2, "exp": "Tristearin: 3 × (17×12 + 35 + 44) + 41 = 3 × 283 + 41 = 890 (đvC). Ghi nhớ nhanh: tripalmitin 806, trilinolein 878, triolein 884, tristearin 890."}, {"id": "l_m_17", "topic": "lipid", "type": "mcq", "level": "Vận dụng", "q": "Phân tử khối của một triglyceride chứa đồng thời 1 gốc palmitate, 1 gốc stearate và 1 gốc oleate là:", "opts": ["858", "860", "862", "884"], "ans": 1, "exp": "M = M(C<sub>15</sub>H<sub>31</sub>COO) + M(C<sub>17</sub>H<sub>35</sub>COO) + M(C<sub>17</sub>H<sub>33</sub>COO) + M(C<sub>3</sub>H<sub>5</sub>) = 255 + 283 + 281 + 41 = 860 g/mol (C<sub>55</sub>H<sub>104</sub>O<sub>6</sub>)."}, {"id": "l_m_18", "topic": "lipid", "type": "mcq", "level": "Hiểu", "q": "Số mol H<sub>2</sub> tối đa có thể phản ứng với 1 mol trilinolein ((C<sub>17</sub>H<sub>31</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub>) khi có xúc tác Ni, t° là:", "opts": ["2 mol", "3 mol", "6 mol", "9 mol"], "ans": 2, "exp": "Mỗi gốc linoleate (C<sub>17</sub>H<sub>31</sub>COO–) chứa 2 liên kết đôi C=C. Ba gốc chứa tổng cộng 3 × 2 = 6 liên kết đôi C=C → cần tối đa 6 mol H<sub>2</sub>."}, {"id": "l_m_19", "topic": "lipid", "type": "mcq", "level": "Biết", "q": "Phản ứng thủy phân chất béo trong dung dịch KOH đun nóng thu được muối potassium của acid béo gọi là:", "opts": ["Xà phòng lỏng (mềm)", "Glycerol", "Sáp ong", "Ester thơm"], "ans": 0, "exp": "Muối sodium (RCOONa) tạo xà phòng rắn (bánh), còn muối potassium (RCOOK) tạo xà phòng lỏng / xà phòng mềm."}, {"id": "l_m_20", "topic": "lipid", "type": "mcq", "level": "Vận dụng", "q": "Đun nóng 89,0 gam tristearin với dung dịch NaOH vừa đủ. Khối lượng glycerol thu được là:", "opts": ["4,6 gam", "9,2 gam", "13,8 gam", "18,4 gam"], "ans": 1, "exp": "n<sub>tristearin</sub> = 89,0 / 890 = 0,10 mol → n<sub>glycerol</sub> = 0,10 mol → m<sub>glycerol</sub> = 0,10 × 92 = 9,2 gam."}, {"id": "l_m_21", "topic": "lipid", "type": "mcq", "level": "Vận dụng", "q": "Xà phòng hóa hoàn toàn 89,0 gam tristearin bằng dung dịch NaOH. Khối lượng muối sodium stearate thu được là:", "opts": ["91,8 gam", "83,4 gam", "30,6 gam", "89,0 gam"], "ans": 0, "exp": "n<sub>tristearin</sub> = 0,1 mol → n<sub>C17H35COONa</sub> = 0,3 mol → m = 0,3 × 306 = 91,8 gam."}, {"id": "l_m_22", "topic": "lipid", "type": "mcq", "level": "Vận dụng", "q": "Hydrogen hóa hoàn toàn 44,2 gam triolein (M = 884, xúc tác Ni, t°). Thể tích khí H<sub>2</sub> (ở đkc: 25 °C, 1 bar) đã tham gia phản ứng xấp xỉ là:", "opts": ["1,24 L", "2,48 L", "3,72 L", "4,96 L"], "ans": 2, "exp": "n<sub>triolein</sub> = 44,2 / 884 = 0,05 mol. Mỗi mol triolein cộng 3 mol H<sub>2</sub> → n<sub>H2</sub> = 0,15 mol → V<sub>đkc</sub> = 0,15 × 24,79 = 3,7185 L ≈ 3,72 L."}, {"id": "l_m_23", "topic": "lipid", "type": "mcq", "level": "Vận dụng", "q": "Thủy phân hoàn toàn 40,3 gam tripalmitin (M = 806) bằng dung dịch KOH dư, thu được khối lượng glycerol là:", "opts": ["9,2 gam", "4,6 gam", "6,9 gam", "2,3 gam"], "ans": 1, "exp": "n<sub>tripalmitin</sub> = 40,3 / 806 = 0,05 mol → n<sub>glycerol</sub> = 0,05 mol → m = 0,05 × 92 = 4,6 gam."}, {"id": "l_m_24", "topic": "lipid", "type": "mcq", "level": "Vận dụng", "q": "Cho 8,84 gam triolein (M = 884) phản ứng tối đa với dung dịch Br<sub>2</sub>. Khối lượng Br<sub>2</sub> đã phản ứng là:", "opts": ["1,6 gam", "3,2 gam", "4,8 gam", "6,4 gam"], "ans": 2, "exp": "n<sub>triolein</sub> = 8,84 / 884 = 0,01 mol. Triolein có 3 nối đôi C=C → n<sub>Br2</sub> = 0,03 mol → m<sub>Br2</sub> = 0,03 × 160 = 4,8 gam."}, {"id": "l_m_25", "topic": "lipid", "type": "mcq", "level": "Vận dụng", "q": "Đun nóng 178 kg tristearin (M = 890) với dung dịch NaOH dư, hiệu suất phản ứng đạt 80%. Khối lượng glycerol thực tế thu được là:", "opts": ["18,40 kg", "14,72 kg", "12,80 kg", "16,56 kg"], "ans": 1, "exp": "n<sub>tristearin</sub> = 178 / 890 = 0,2 kmol → m<sub>glycerol (LT)</sub> = 0,2 × 92 = 18,4 kg → m<sub>(TT)</sub> = 18,4 × 80% = 14,72 kg."}, {"id": "l_m_26", "topic": "lipid", "type": "mcq", "level": "Biết", "q": "Trong cơ thể người, chất béo có vai trò chính nào sau đây?", "opts": ["Là chất xúc tác duy nhất cho mọi phản ứng sinh hóa", "Là nguồn dự trữ năng lượng lớn và giúp hấp thu các vitamin tan trong dầu (A, D, E, K)", "Cấu tạo trực tiếp DNA và RNA", "Vận chuyển oxygen thay thế hemoglobin"], "ans": 1, "exp": "Chất béo cung cấp năng lượng cao (~9 kcal/g), dự trữ năng lượng, cách nhiệt, bảo vệ nội tạng và hòa tan/vận chuyển các vitamin tan trong dầu (A, D, E, K)."}, {"id": "l_tf_01", "topic": "lipid", "type": "tf", "level": "Hiểu", "q": "Xét các nhận định về acid béo và chất béo (triglyceride):", "items": [{"t": "Chất béo là triester của glycerol với các acid béo.", "a": true}, {"t": "Oleic acid (C<sub>17</sub>H<sub>33</sub>COOH) thuộc nhóm acid béo omega-6.", "a": false}, {"t": "Linoleic acid (C<sub>17</sub>H<sub>31</sub>COOH) có 2 liên kết đôi C=C trong gốc hydrocarbon.", "a": true}, {"t": "Acid béo omega-3 có liên kết đôi đầu tiên ở vị trí C3–C4 khi đánh số từ đầu nhóm –CH<sub>3</sub>.", "a": true}], "exp": "a) Đúng. b) Sai: oleic acid thuộc nhóm omega-9 (nối đôi ở C9–C10 từ đầu –CH<sub>3</sub>). c) Đúng. d) Đúng."}, {"id": "l_tf_02", "topic": "lipid", "type": "tf", "level": "Hiểu", "q": "So sánh tristearin ((C<sub>17</sub>H<sub>35</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub>) và triolein ((C<sub>17</sub>H<sub>33</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub>):", "items": [{"t": "Ở điều kiện thường, triolein ở trạng thái lỏng còn tristearin ở trạng thái rắn.", "a": true}, {"t": "Khi hydrogen hóa hoàn toàn triolein (xúc tác Ni, t°), sản phẩm thu được là tristearin.", "a": true}, {"t": "Cả tristearin và triolein đều có thể làm mất màu dung dịch Br<sub>2</sub>.", "a": false}, {"t": "Khi thủy phân hoàn toàn mỗi chất trong NaOH dư, đều thu được glycerol.", "a": true}], "exp": "a) Đúng. b) Đúng (cộng 3 mol H<sub>2</sub>). c) Sai: tristearin no nên không làm mất màu Br<sub>2</sub>. d) Đúng."}, {"id": "l_tf_03", "topic": "lipid", "type": "tf", "level": "Vận dụng", "q": "Một phân tử chất béo X tạo bởi glycerol gắn với 1 gốc palmitate, 1 gốc stearate và 1 gốc oleate:", "items": [{"t": "Công thức phân tử của X là C<sub>55</sub>H<sub>104</sub>O<sub>6</sub>.", "a": true}, {"t": "Phân tử khối của X là 860 g/mol.", "a": true}, {"t": "1 mol X tác dụng tối đa với 3 mol Br<sub>2</sub> trong dung dịch.", "a": false}, {"t": "1 mol X phản ứng hoàn toàn với tối đa 3 mol NaOH.", "a": true}], "exp": "a) Đúng (16 + 18 + 18 + 3 = 55 C; 31 + 35 + 33 + 5 = 104 H; 6 O). b) Đúng. c) Sai: chỉ có 1 gốc oleate nên cộng tối đa 1 mol Br<sub>2</sub>. d) Đúng (vì có 3 nhóm –COO–)."}, {"id": "l_tf_04", "topic": "lipid", "type": "tf", "level": "Hiểu", "q": "Xét thí nghiệm xà phòng hóa chất béo (hình bên) để điều chế xà phòng:", "items": [{"t": "Ở bước 1, hỗn hợp dầu thực vật và NaOH 40% cần được đun nhẹ và khuấy liên tục.", "a": true}, {"t": "Mục đích thêm dung dịch NaCl bão hòa ở bước 2 là làm tăng độ tan của xà phòng.", "a": false}, {"t": "Sau bước 3, lớp chất rắn nổi lên phía trên là xà phòng (chủ yếu là muối sodium của acid béo).", "a": true}, {"t": "Phần dung dịch phía dưới sau khi tách xà phòng có chứa glycerol.", "a": true}], "exp": "a) Đúng. b) Sai: NaCl bão hòa làm <b>giảm</b> độ tan của xà phòng (muối hóa) để xà phòng tách khỏi dung dịch. c) Đúng. d) Đúng.", "svg": "saponification_fat"}, {"id": "l_tf_05", "topic": "lipid", "type": "tf", "level": "Biết", "q": "Về việc sử dụng và bảo quản chất béo trong đời sống:", "items": [{"t": "Chất béo cung cấp năng lượng cao hơn so với tinh bột trên cùng một khối lượng.", "a": true}, {"t": "Việc ăn quá nhiều thực phẩm chứa chất béo bão hòa (mỡ động vật) làm tăng nguy cơ xơ vữa động mạch.", "a": true}, {"t": "Dầu ăn để lâu bị ôi thiu do quá trình oxi hóa chậm các liên kết đôi C=C bởi oxygen.", "a": true}, {"t": "Chất béo tan rất tốt trong nước lạnh nên dễ rửa sạch vết dầu mỡ bằng nước lã.", "a": false}], "exp": "a) Đúng (~9 kcal/g so với ~4 kcal/g). b) Đúng. c) Đúng. d) Sai: chất béo không tan trong nước, phải dùng xà phòng hoặc chất giặt rửa."}, {"id": "s_m_01", "topic": "soap", "type": "mcq", "level": "Biết", "q": "Thành phần chính của xà phòng là:", "opts": ["Muối sodium hoặc potassium của acid béo", "Muối sodium alkylsulfate (R–OSO<sub>3</sub>Na)", "Hỗn hợp glycerol và acid béo", "Muối sodium chloride (NaCl)"], "ans": 0, "exp": "Xà phòng có thành phần chính là muối sodium (xà phòng rắn) hoặc potassium (xà phòng lỏng/mềm) của acid béo như sodium palmitate (C<sub>15</sub>H<sub>31</sub>COONa) hoặc sodium stearate (C<sub>17</sub>H<sub>35</sub>COONa)."}, {"id": "s_m_02", "topic": "soap", "type": "mcq", "level": "Biết", "q": "Chất nào sau đây là thành phần chính của chất giặt rửa tổng hợp?", "opts": ["C<sub>17</sub>H<sub>35</sub>COONa", "CH<sub>3</sub>[CH<sub>2</sub>]<sub>11</sub>OSO<sub>3</sub>Na", "C<sub>15</sub>H<sub>31</sub>COOK", "CH<sub>3</sub>COONa"], "ans": 1, "exp": "CH<sub>3</sub>[CH<sub>2</sub>]<sub>11</sub>OSO<sub>3</sub>Na (sodium lauryl sulfate / sodium dodecyl sulfate) thuộc nhóm muối sodium alkylsulfate – là chất giặt rửa tổng hợp phổ biến."}, {"id": "s_m_03", "topic": "soap", "type": "mcq", "level": "Biết", "q": "Chất giặt rửa tự nhiên có trong quả bồ kết và quả bồ hòn chứa hợp chất chính nào tạo bọt và tẩy rửa?", "opts": ["Cellulose", "Saponin", "Glucose", "Glycerol"], "ans": 1, "exp": "Bồ kết, bồ hòn chứa saponin – chất giặt rửa tự nhiên lành tính, có thể tạo bọt và làm giảm sức căng bề mặt của nước."}, {"id": "s_m_04", "topic": "soap", "type": "mcq", "level": "Biết", "q": "Trong cấu tạo phân tử xà phòng (R–COO<sup>−</sup>Na<sup>+</sup>) minh họa trên hình vẽ, bộ phận nào là đầu ưa nước?", "opts": ["Gốc hydrocarbon mạch dài R–", "Liên kết C–C trong mạch", "Nhóm –COO<sup>−</sup>Na<sup>+</sup> phân cực", "Cả phân tử đều ưa nước"], "ans": 2, "exp": "Nhóm –COO<sup>−</sup>Na<sup>+</sup> (hoặc –OSO<sub>3</sub><sup>−</sup>Na<sup>+</sup>, –SO<sub>3</sub><sup>−</sup>Na<sup>+</sup>) có tính phân cực/ion nên tan tốt trong nước (đầu ưa nước). Gốc hydrocarbon dài R– không phân cực nên kị nước, ưa dầu mỡ.", "svg": "soap_micelle"}, {"id": "s_m_05", "topic": "soap", "type": "mcq", "level": "Hiểu", "q": "Vì sao xà phòng tẩy sạch được vết dầu mỡ bám trên vải (theo cơ chế micelle ở hình trên)?", "opts": ["Đuôi kị nước hòa tan dầu mỡ, đầu ưa nước hướng ra ngoài kéo hạt dầu mỡ trôi theo nước", "Xà phòng phản ứng trung hòa dầu mỡ thành khí CO<sub>2</sub>", "Đầu ưa nước thấm vào dầu mỡ để tách lớp", "Xà phòng đốt cháy phân tử chất béo"], "ans": 0, "exp": "Các đuôi kị nước cắm vào giọt dầu mỡ, còn các đầu ưa nước hướng ra nước tạo thành hạt nhũ tương (micelle) giúp tách và cuốn trôi vết bẩn khi xả nước.", "svg": "soap_micelle"}, {"id": "s_m_06", "topic": "soap", "type": "mcq", "level": "Hiểu", "q": "Khi giặt quần áo bằng xà phòng trong <b>nước cứng</b> (chứa nhiều ion Ca<sup>2+</sup>, Mg<sup>2+</sup>), hiện tượng gì xảy ra?", "opts": ["Xà phòng tạo bọt nhiều gấp đôi", "Tạo kết tủa muối (RCOO)<sub>2</sub>Ca, (RCOO)<sub>2</sub>Mg không tan, làm giảm hiệu quả giặt rửa", "Tạo khí H<sub>2</sub> làm trắng quần áo", "Xà phòng chuyển thành glycerol lỏng"], "ans": 1, "exp": "2RCOONa + Ca<sup>2+</sup> → (RCOO)<sub>2</sub>Ca↓ + 2Na<sup>+</sup>. Kết tủa bám trên vải gây cặn, làm vải cứng và tốn xà phòng."}, {"id": "s_m_07", "topic": "soap", "type": "mcq", "level": "Biết", "q": "Ưu điểm nổi bật của chất giặt rửa tổng hợp so với xà phòng khi sử dụng trong nước cứng là gì?", "opts": ["Luôn rẻ hơn nước lã", "Không tạo kết tủa với Ca<sup>2+</sup>, Mg<sup>2+</sup> nên vẫn giặt rửa tốt trong nước cứng", "Phân hủy sinh học nhanh hơn xà phòng", "Tạo ra từ dầu ăn thừa tự nhiên"], "ans": 1, "exp": "Muối calcium và magnesium của alkylsulfate hay alkylbenzenesulfonate tan được trong nước, do đó chất giặt rửa tổng hợp dùng hiệu quả cả với nước cứng."}, {"id": "s_m_08", "topic": "soap", "type": "mcq", "level": "Biết", "q": "Nhược điểm về môi trường của một số chất giặt rửa tổng hợp có mạch hydrocarbon phân nhánh là:", "opts": ["Bốc hơi gây thủng tầng ozone ngay lập tức", "Khó bị vi sinh vật phân hủy sinh học, dễ gây ô nhiễm nguồn nước", "Ăn mòn thủy tinh", "Tự phân hủy thành methane trong 1 giây"], "ans": 1, "exp": "Gốc hydrocarbon mạch phân nhánh khó bị vi sinh vật phân hủy sinh học, tồn lưu lâu gây ô nhiễm ao hồ, sông ngòi (nên hiện nay ưu tiên dùng loại mạch thẳng dễ phân hủy hơn)."}, {"id": "s_m_09", "topic": "soap", "type": "mcq", "level": "Biết", "q": "Nguyên liệu chính để sản xuất chất giặt rửa tổng hợp trong công nghiệp là:", "opts": ["Dầu ăn thực vật nguyên chất", "Mỡ động vật", "Các sản phẩm từ dầu mỏ", "Tinh bột sắn"], "ans": 2, "exp": "Chất giặt rửa tổng hợp được sản xuất chủ yếu từ nguyên liệu dầu mỏ (alkene, benzene, H<sub>2</sub>SO<sub>4</sub>, NaOH…), trong khi xà phòng truyền thống sản xuất từ dầu/mỡ tự nhiên."}, {"id": "s_m_10", "topic": "soap", "type": "mcq", "level": "Hiểu", "q": "Trong quy trình sản xuất xà phòng từ chất béo, vai trò của dung dịch NaCl bão hòa thêm vào cuối phản ứng là:", "opts": ["Làm chất xúc tác cho phản ứng xà phòng hóa", "Tạo mùi thơm tự nhiên", "Giúp tách xà phòng nổi lên trên nhờ giảm độ tan của muối xà phòng (muối hóa)", "Hòa tan hoàn toàn xà phòng vào nước"], "ans": 2, "exp": "Xà phòng ít tan trong dung dịch NaCl bão hòa và nhẹ hơn lớp nước muối chứa glycerol nên kết khối nổi lên trên, dễ tách ra để ép bánh.", "svg": "saponification_fat"}, {"id": "s_m_11", "topic": "soap", "type": "mcq", "level": "Vận dụng", "q": "Cần tối thiểu bao nhiêu kg NaOH để xà phòng hóa hoàn toàn 44,5 kg tristearin (M = 890)?", "opts": ["2,0 kg", "4,0 kg", "6,0 kg", "8,0 kg"], "ans": 2, "exp": "n<sub>tristearin</sub> = 44,5 / 890 = 0,05 kmol. Tỉ lệ phản ứng 1 : 3 → n<sub>NaOH</sub> = 0,15 kmol → m<sub>NaOH</sub> = 0,15 × 40 = 6,0 kg."}, {"id": "s_m_12", "topic": "soap", "type": "mcq", "level": "Vận dụng", "q": "Xà phòng hóa 17,8 kg tristearin (M = 890) bằng dung dịch NaOH dư với hiệu suất 90%. Khối lượng sodium stearate (M = 306) thu được là:", "opts": ["16,52 kg", "18,36 kg", "14,87 kg", "15,20 kg"], "ans": 0, "exp": "n<sub>tristearin</sub> = 17,8 / 890 = 0,02 kmol → n<sub>muối (LT)</sub> = 0,06 kmol → m<sub>(TT)</sub> = 0,06 × 306 × 0,90 = 16,524 kg ≈ 16,52 kg."}, {"id": "s_m_13", "topic": "soap", "type": "mcq", "level": "Vận dụng", "q": "Đun nóng 806 kg tripalmitin (M = 806) với dung dịch NaOH dư (hiệu suất 80%). Toàn bộ lượng sodium palmitate (M = 278) thu được đem đóng thành bánh xà phòng chứa 72% muối sodium palmitate về khối lượng. Khối lượng xà phòng thành phẩm xấp xỉ là:", "opts": ["667,2 kg", "834,0 kg", "926,7 kg", "1042,5 kg"], "ans": 2, "exp": "n<sub>tripalmitin</sub> = 806 / 806 = 1 kmol → m<sub>sodium palmitate</sub> = 3 × 1 × 278 × 0,80 = 667,2 kg → m<sub>xà phòng 72%</sub> = 667,2 / 0,72 ≈ 926,67 kg ≈ 926,7 kg."}, {"id": "s_tf_01", "topic": "soap", "type": "tf", "level": "Hiểu", "q": "So sánh xà phòng (RCOONa) và chất giặt rửa tổng hợp (như CH<sub>3</sub>[CH<sub>2</sub>]<sub>11</sub>OSO<sub>3</sub>Na):", "items": [{"t": "Cả hai đều có cấu tạo gồm một đầu ưa nước (phân cực) và một đuôi kị nước (gốc hydrocarbon dài).", "a": true}, {"t": "Trong nước cứng (nhiều Ca<sup>2+</sup>, Mg<sup>2+</sup>), xà phòng vẫn giặt rửa tốt hơn chất giặt rửa tổng hợp.", "a": false}, {"t": "Xà phòng thường dễ bị vi sinh vật phân hủy sinh học nên thân thiện với môi trường hơn chất giặt rửa mạch nhánh.", "a": true}, {"t": "Dung dịch xà phòng trong nước có môi trường base yếu (pH &gt; 7) do sự thủy phân của ion RCOO<sup>−</sup>.", "a": true}], "exp": "a) Đúng. b) Sai: trong nước cứng xà phòng bị kết tủa thành (RCOO)<sub>2</sub>Ca, (RCOO)<sub>2</sub>Mg nên mất tác dụng; chất giặt rửa tổng hợp không bị kết tủa. c) Đúng. d) Đúng.", "svg": "soap_micelle"}, {"id": "s_tf_02", "topic": "soap", "type": "tf", "level": "Vận dụng", "q": "Một hộ gia đình sử dụng 100 lít nước cứng chứa ion Ca<sup>2+</sup> nồng độ 0,002 M để giặt đồ bằng xà phòng chứa sodium stearate (C<sub>17</sub>H<sub>35</sub>COONa, M = 306):", "items": [{"t": "Số mol ion Ca<sup>2+</sup> có trong 100 lít nước là 0,2 mol.", "a": true}, {"t": "Ion Ca<sup>2+</sup> kết hợp với ion stearate theo tỉ lệ mol 1 : 2 tạo kết tủa trắng.", "a": true}, {"t": "Khối lượng sodium stearate bị tiêu hao vô ích để làm mềm lượng nước trên là 61,2 gam.", "a": false}, {"t": "Nếu thay xà phòng bằng chất giặt rửa tổng hợp (R–OSO<sub>3</sub>Na) thì sẽ không tạo kết tủa cặn trắng.", "a": true}], "exp": "a) Đúng (100 × 0,002 = 0,2 mol). b) Đúng (Ca<sup>2+</sup> + 2C<sub>17</sub>H<sub>35</sub>COO<sup>−</sup> → (C<sub>17</sub>H<sub>35</sub>COO)<sub>2</sub>Ca↓). c) Sai: n<sub>xà phòng mất</sub> = 0,4 mol → m = 0,4 × 306 = 122,4 gam (không phải 61,2 g). d) Đúng."}, {"id": "s_tf_03", "topic": "soap", "type": "tf", "level": "Hiểu", "q": "Xét các phương pháp sản xuất và sử dụng xà phòng, chất giặt rửa an toàn:", "items": [{"t": "Xà phòng có thể được điều chế từ dầu/mỡ động thực vật tác dụng với dung dịch NaOH hoặc KOH đun nóng.", "a": true}, {"t": "Các loại chất giặt rửa tự nhiên như nước bồ kết, bồ hòn chứa saponin có khả năng tạo bọt nhẹ.", "a": true}, {"t": "Trong quy trình nấu xà phòng, glycerol là chất được giữ lại hoàn toàn để làm bánh xà phòng cứng hơn.", "a": false}, {"t": "Nên ưu tiên các chất giặt rửa tổng hợp có mạch hydrocarbon không phân nhánh để giảm ô nhiễm nguồn nước.", "a": true}], "exp": "a) Đúng. b) Đúng. c) Sai: glycerol hòa tan trong lớp nước muối NaCl và bị tách ra (thường thu hồi làm nguyên liệu mỹ phẩm, dược phẩm). d) Đúng."}];
+
+// Safe storage wrapper (works offline, file://, iOS Safari Private, sandboxed iframes)
+const SafeStore = (() => {
+  const mem = {};
+  const KEY = "hoa12_hk1_state_v1";
+  let ok = false;
+  try {
+    const t = "__test__";
+    localStorage.setItem(t, "1");
+    localStorage.removeItem(t);
+    ok = true;
+  } catch (e) { ok = false; }
+  return {
+    load() {
+      try {
+        const raw = ok ? localStorage.getItem(KEY) : mem[KEY];
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { answers: {}, wrongIds: [], theme: "light" };
+    },
+    save(obj) {
+      try {
+        const raw = JSON.stringify(obj);
+        if (ok) localStorage.setItem(KEY, raw);
+        else mem[KEY] = raw;
+      } catch (e) {}
+    }
+  };
+})();
+
+const TOPIC_LABEL = {
+  ester: "Ester",
+  lipid: "Lipid",
+  soap: "Xà phòng & CGR"
+};
+
+const state = SafeStore.load();
+if (!state.answers) state.answers = {};
+if (!Array.isArray(state.wrongIds)) state.wrongIds = [];
+if (state.theme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+
+let currentTab = "practice";
+let pTopic = "all";
+let pType = "all";
+let pSearch = "";
+let pShuffleQ = false;
+let pShuffleOpts = false;
+let pShowAll = false;
+let pList = [];
+let pIndex = 0;
+let optPermCache = {}; // qid -> [origIdx...]
+
+let eTopic = "all";
+let examItems = [];
+let examAnswers = {};
+let examSubmitted = false;
+let examTimerId = null;
+let examSecondsLeft = 45 * 60;
+
+// Helpers
+function save() { SafeStore.save(state); updateStats(); }
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function tfPoints(k) {
+  if (k === 1) return 0.1;
+  if (k === 2) return 0.25;
+  if (k === 3) return 0.5;
+  if (k === 4) return 1.0;
+  return 0;
+}
+function fmtPts(x) { return x.toFixed(2).replace(".", ","); }
+function getPerm(q) {
+  if (!pShuffleOpts) return [0, 1, 2, 3];
+  if (!optPermCache[q.id]) optPermCache[q.id] = shuffleArr([0, 1, 2, 3]);
+  return optPermCache[q.id];
+}
+function addWrong(qid) {
+  if (!state.wrongIds.includes(qid)) state.wrongIds.push(qid);
+}
+function removeWrong(qid) {
+  state.wrongIds = state.wrongIds.filter(x => x !== qid);
+}
+function getQuestionStatus(q, ansObj) {
+  const a = ansObj[q.id];
+  if (a === undefined || a === null) return "none";
+  if (q.type === "mcq") return a === q.ans ? "ok" : "bad";
+  // tf
+  if (typeof a !== "object") return "none";
+  const keys = [0, 1, 2, 3].filter(i => typeof a[i] === "boolean");
+  if (keys.length === 0) return "none";
+  if (keys.length < 4) return "partial";
+  const okCnt = [0, 1, 2, 3].filter(i => a[i] === q.items[i].a).length;
+  return okCnt === 4 ? "ok" : (okCnt === 0 ? "bad" : "partial");
+}
+function updateStats() {
+  let done = 0, okMcq = 0, okTf = 0;
+  for (const q of QUESTIONS) {
+    const st = getQuestionStatus(q, state.answers);
+    if (st !== "none") done++;
+    if (q.type === "mcq" && st === "ok") okMcq++;
+    if (q.type === "tf" && st === "ok") okTf++;
+  }
+  document.getElementById("stDone").textContent = done;
+  document.getElementById("stOkMcq").textContent = okMcq;
+  document.getElementById("stOkTf").textContent = okTf;
+  document.getElementById("stWrong").textContent = state.wrongIds.length;
+  document.getElementById("wrongBadge").textContent = state.wrongIds.length;
+}
+function stripHtml(s) {
+  const d = document.createElement("div");
+  d.innerHTML = s;
+  return (d.textContent || d.innerText || "").toLowerCase();
+}
+
+// Theme & Reset
+const themeBtn = document.getElementById("themeBtn");
+function syncThemeBtn() {
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  themeBtn.textContent = dark ? "☀️ Sáng" : "🌙 Tối";
+}
+syncThemeBtn();
+themeBtn.onclick = () => {
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  if (dark) { document.documentElement.removeAttribute("data-theme"); state.theme = "light"; }
+  else { document.documentElement.setAttribute("data-theme", "dark"); state.theme = "dark"; }
+  syncThemeBtn();
+  save();
+};
+
+let resetConfirm = false;
+let resetTimeout = null;
+const resetBtn = document.getElementById("resetBtn");
+resetBtn.onclick = () => {
+  if (!resetConfirm) {
+    resetConfirm = true;
+    resetBtn.textContent = "Xác nhận xóa?";
+    resetTimeout = setTimeout(() => { resetConfirm = false; resetBtn.textContent = "↺ Đặt lại"; }, 3500);
+    return;
+  }
+  clearTimeout(resetTimeout);
+  resetConfirm = false;
+  resetBtn.textContent = "↺ Đặt lại";
+  state.answers = {};
+  state.wrongIds = [];
+  optPermCache = {};
+  save();
+  if (currentTab === "practice") renderPractice();
+  else if (currentTab === "wrong") renderWrong();
+};
+
+// Tabs
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentTab = btn.dataset.tab;
+    ["practice", "exam", "wrong", "ref"].forEach(v => {
+      document.getElementById("view-" + v).classList.toggle("hidden", v !== currentTab);
+    });
+    if (currentTab === "practice") renderPractice();
+    if (currentTab === "wrong") renderWrong();
+  };
+});
+
+// Filters
+function rebuildPracticeList(resetIdx = true) {
+  let list = QUESTIONS.filter(q => {
+    if (pTopic !== "all" && q.topic !== pTopic) return false;
+    if (pType !== "all" && q.type !== pType) return false;
+    if (pSearch) {
+      const hay = stripHtml(q.q + " " + (q.opts ? q.opts.join(" ") : q.items.map(x => x.t).join(" ")) + " " + q.exp);
+      if (!hay.includes(pSearch)) return false;
+    }
+    return true;
+  });
+  if (pShuffleQ) list = shuffleArr(list);
+  pList = list;
+  if (resetIdx) pIndex = 0;
+  if (pIndex >= pList.length) pIndex = Math.max(0, pList.length - 1);
+}
+
+document.querySelectorAll("#topicFilters .pill").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("#topicFilters .pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    pTopic = btn.dataset.topic;
+    rebuildPracticeList(true);
+    renderPractice();
+  };
+});
+document.querySelectorAll("#typeFilters .pill").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("#typeFilters .pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    pType = btn.dataset.type;
+    rebuildPracticeList(true);
+    renderPractice();
+  };
+});
+document.getElementById("searchBox").addEventListener("input", e => {
+  pSearch = e.target.value.trim().toLowerCase();
+  rebuildPracticeList(true);
+  renderPractice();
+});
+document.getElementById("shuffleQ").addEventListener("change", e => {
+  pShuffleQ = e.target.checked;
+  rebuildPracticeList(true);
+  renderPractice();
+});
+document.getElementById("shuffleOpts").addEventListener("change", e => {
+  pShuffleOpts = e.target.checked;
+  optPermCache = {};
+  renderPractice();
+});
+document.getElementById("showAllMode").addEventListener("change", e => {
+  pShowAll = e.target.checked;
+  renderPractice();
+});
+document.getElementById("paletteToggle").onclick = () => {
+  const pal = document.getElementById("practicePalette");
+  const arr = document.getElementById("paletteArrow");
+  const h = pal.classList.toggle("hidden");
+  arr.textContent = h ? "▼" : "▲";
+};
+
+// Render single question card (reusable for Practice / Exam / Wrong)
+function buildQuestionCard(q, displayIdx, total, ctx) {
+  // ctx: { mode: 'practice'|'exam'|'wrong', ansStore, onAnswer, reveal, perm }
+  const card = document.createElement("article");
+  card.className = "q-card";
+  card.id = ctx.mode + "-" + q.id;
+
+  const meta = document.createElement("div");
+  meta.className = "q-meta";
+  const tags = document.createElement("div");
+  tags.className = "q-tags";
+  tags.innerHTML = `<span class="tag">${TOPIC_LABEL[q.topic]}</span>` +
+    `<span class="tag ${q.type === "tf" ? "type-tf" : ""}">${q.type === "mcq" ? "Trắc nghiệm" : "Đúng / Sai (4 ý)"}</span>` +
+    `<span class="tag lvl">${q.level}</span>`;
+  const num = document.createElement("span");
+  num.className = "q-num";
+  num.textContent = `Câu ${displayIdx + 1} / ${total}`;
+  meta.append(tags, num);
+  card.appendChild(meta);
+
+  const qt = document.createElement("div");
+  qt.className = "q-text";
+  qt.innerHTML = q.q;
+  card.appendChild(qt);
+
+  if (q.svg && SVGS[q.svg]) {
+    const svgWrap = document.createElement("div");
+    svgWrap.innerHTML = SVGS[q.svg];
+    card.appendChild(svgWrap.firstElementChild);
+  }
+
+  const userVal = ctx.ansStore[q.id];
+  const letters = ["A", "B", "C", "D"];
+
+  if (q.type === "mcq") {
+    const perm = ctx.perm || [0, 1, 2, 3];
+    const optsDiv = document.createElement("div");
+    optsDiv.className = "opts";
+    const answered = userVal !== undefined && userVal !== null;
+    perm.forEach((origIdx, shownIdx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      if (ctx.reveal) {
+        if (origIdx === q.ans) btn.classList.add("correct");
+        else if (answered && userVal === origIdx) btn.classList.add("wrong");
+        btn.disabled = true;
+      } else if (answered && userVal === origIdx) {
+        btn.classList.add("selected");
+      }
+      btn.innerHTML = `<span class="opt-key">${letters[shownIdx]}</span><span>${q.opts[origIdx]}</span>`;
+      btn.onclick = () => {
+        if (ctx.reveal && ctx.mode === "exam") return;
+        ctx.onAnswer(q, origIdx);
+      };
+      optsDiv.appendChild(btn);
+    });
+    card.appendChild(optsDiv);
+
+    if (ctx.reveal) {
+      const isOk = userVal === q.ans;
+      const ansShownLetter = letters[perm.indexOf(q.ans)];
+      const exp = document.createElement("div");
+      exp.className = "exp-box";
+      exp.innerHTML = `<strong class="${isOk ? "verdict-ok" : "verdict-bad"}">${isOk ? "✔ Chính xác!" : (answered ? "✘ Chưa đúng — Đáp án đúng: " + ansShownLetter : "⚠ Chưa trả lời — Đáp án đúng: " + ansShownLetter)}</strong><div style="margin-top:4px;">${q.exp}</div>`;
+      card.appendChild(exp);
+    }
+  } else {
+    // True/False 4 statements
+    const tfDiv = document.createElement("div");
+    tfDiv.className = "tf-list";
+    const mapObj = (userVal && typeof userVal === "object") ? userVal : {};
+    const keys = ["a", "b", "c", "d"];
+    let okCount = 0;
+    let answeredCount = 0;
+    q.items.forEach((it, i) => {
+      const picked = mapObj[i];
+      if (typeof picked === "boolean") answeredCount++;
+      const row = document.createElement("div");
+      row.className = "tf-row";
+      const stem = document.createElement("div");
+      stem.className = "tf-stem";
+      stem.innerHTML = `<b>${keys[i]})</b> ${it.t}`;
+      const btns = document.createElement("div");
+      btns.className = "tf-btns";
+
+      const bTrue = document.createElement("button");
+      bTrue.type = "button"; bTrue.className = "tf-btn"; bTrue.textContent = "Đúng";
+      const bFalse = document.createElement("button");
+      bFalse.type = "button"; bFalse.className = "tf-btn"; bFalse.textContent = "Sai";
+
+      const showThis = ctx.reveal || (ctx.mode !== "exam" && typeof picked === "boolean");
+      if (showThis) {
+        if (picked === it.a) { row.classList.add("row-ok"); okCount++; }
+        else if (typeof picked === "boolean") row.classList.add("row-bad");
+        if (it.a) {
+          bTrue.classList.add("ans-ok");
+          if (picked === false) bFalse.classList.add("ans-bad");
+        } else {
+          bFalse.classList.add("ans-ok");
+          if (picked === true) bTrue.classList.add("ans-bad");
+        }
+        if (ctx.mode === "exam") { bTrue.disabled = true; bFalse.disabled = true; }
+      } else {
+        if (picked === true) bTrue.classList.add("picked-t");
+        if (picked === false) bFalse.classList.add("picked-f");
+      }
+
+      bTrue.onclick = () => { if (!(ctx.mode === "exam" && ctx.reveal)) ctx.onAnswer(q, i, true); };
+      bFalse.onclick = () => { if (!(ctx.mode === "exam" && ctx.reveal)) ctx.onAnswer(q, i, false); };
+
+      btns.append(bTrue, bFalse);
+      if (showThis) {
+        const badge = document.createElement("span");
+        badge.className = "tf-score-badge";
+        badge.textContent = picked === it.a ? "✓ Đúng" : (typeof picked === "boolean" ? "✗ Đáp án: " + (it.a ? "Đúng" : "Sai") : "Đáp án: " + (it.a ? "Đúng" : "Sai"));
+        btns.appendChild(badge);
+      }
+      row.append(stem, btns);
+      tfDiv.appendChild(row);
+    });
+    card.appendChild(tfDiv);
+
+    if (ctx.reveal || (ctx.mode !== "exam" && answeredCount === 4)) {
+      const pts = tfPoints(okCount);
+      const exp = document.createElement("div");
+      exp.className = "exp-box";
+      exp.innerHTML = `<strong class="${okCount === 4 ? "verdict-ok" : "verdict-bad"}">Đúng ${okCount}/4 ý (${fmtPts(pts)}/1,00 điểm theo chuẩn GDPT 2018)</strong><div style="margin-top:4px;">${q.exp}</div>`;
+      card.appendChild(exp);
+    }
+  }
+  return card;
+}
+
+function renderPractice() {
+  document.getElementById("filteredCount").textContent = pList.length;
+  const pal = document.getElementById("practicePalette");
+  pal.innerHTML = "";
+  pList.forEach((q, i) => {
+    const d = document.createElement("button");
+    d.type = "button";
+    d.className = "q-dot";
+    const st = getQuestionStatus(q, state.answers);
+    if (st !== "none") d.classList.add(st);
+    if (!pShowAll && i === pIndex) d.classList.add("current");
+    d.textContent = i + 1;
+    d.onclick = () => {
+      if (pShowAll) {
+        const el = document.getElementById("practice-" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        pIndex = i;
+        renderPractice();
+      }
+    };
+    pal.appendChild(d);
+  });
+
+  const area = document.getElementById("practiceArea");
+  area.innerHTML = "";
+  if (pList.length === 0) {
+    area.innerHTML = `<div class="panel empty-state">Không tìm thấy câu hỏi phù hợp bộ lọc. Hãy thử xóa từ khóa tìm kiếm.</div>`;
+    return;
+  }
+
+  const handlePracticeAns = (q, arg1, arg2) => {
+    if (q.type === "mcq") {
+      state.answers[q.id] = arg1;
+      if (arg1 === q.ans) removeWrong(q.id);
+      else addWrong(q.id);
+    } else {
+      if (!state.answers[q.id] || typeof state.answers[q.id] !== "object") state.answers[q.id] = {};
+      state.answers[q.id][arg1] = arg2;
+      const doneAll = [0,1,2,3].every(i => typeof state.answers[q.id][i] === "boolean");
+      if (doneAll) {
+        const okCnt = [0,1,2,3].filter(i => state.answers[q.id][i] === q.items[i].a).length;
+        if (okCnt === 4) removeWrong(q.id);
+        else addWrong(q.id);
+      }
+    }
+    save();
+    renderPractice();
+  };
+
+  if (pShowAll) {
+    pList.forEach((q, i) => {
+      const a = state.answers[q.id];
+      const rev = q.type === "mcq" ? (a !== undefined) : false;
+      area.appendChild(buildQuestionCard(q, i, pList.length, {
+        mode: "practice", ansStore: state.answers, onAnswer: handlePracticeAns, reveal: rev, perm: getPerm(q)
+      }));
+    });
+  } else {
+    const q = pList[pIndex];
+    const a = state.answers[q.id];
+    const rev = q.type === "mcq" ? (a !== undefined) : false;
+    area.appendChild(buildQuestionCard(q, pIndex, pList.length, {
+      mode: "practice", ansStore: state.answers, onAnswer: handlePracticeAns, reveal: rev, perm: getPerm(q)
+    }));
+
+    const nav = document.createElement("div");
+    nav.className = "nav-bar";
+    const prev = document.createElement("button");
+    prev.type = "button"; prev.className = "btn secondary"; prev.textContent = "← Câu trước";
+    prev.disabled = pIndex === 0;
+    prev.onclick = () => { pIndex--; renderPractice(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+
+    const redo = document.createElement("button");
+    redo.type = "button"; redo.className = "btn secondary"; redo.textContent = "↺ Làm lại câu này";
+    redo.onclick = () => { delete state.answers[q.id]; save(); renderPractice(); };
+
+    const next = document.createElement("button");
+    next.type = "button"; next.className = "btn"; next.textContent = "Câu tiếp →";
+    next.disabled = pIndex >= pList.length - 1;
+    next.onclick = () => { pIndex++; renderPractice(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+
+    nav.append(prev, redo, next);
+    area.appendChild(nav);
+  }
+}
+
+// ================= EXAM MODE =================
+document.querySelectorAll("#examTopicRow .pill").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("#examTopicRow .pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    eTopic = btn.dataset.etopic;
+  };
+});
+
+document.getElementById("startExamBtn").onclick = () => {
+  const pool = eTopic === "all" ? QUESTIONS : QUESTIONS.filter(q => q.topic === eTopic);
+  const mcqs = shuffleArr(pool.filter(q => q.type === "mcq")).slice(0, 20);
+  const tfs = shuffleArr(pool.filter(q => q.type === "tf")).slice(0, 5);
+  examItems = [...mcqs, ...tfs];
+  examAnswers = {};
+  examSubmitted = false;
+  examSecondsLeft = 45 * 60;
+  document.getElementById("examSetup").classList.add("hidden");
+  document.getElementById("examRunning").classList.remove("hidden");
+  document.getElementById("examSummary").innerHTML = "";
+  document.getElementById("submitExamBtn").disabled = false;
+  document.getElementById("submitExamBtn").textContent = "Nộp bài & Chấm điểm";
+  if (examTimerId) clearInterval(examTimerId);
+  examTimerId = setInterval(() => {
+    if (examSubmitted) return;
+    examSecondsLeft--;
+    updateTimerDisplay();
+    if (examSecondsLeft <= 0) submitExam(true);
+  }, 1000);
+  updateTimerDisplay();
+  renderExam();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+function updateTimerDisplay() {
+  const el = document.getElementById("examTimer");
+  const m = Math.floor(Math.max(0, examSecondsLeft) / 60);
+  const s = Math.max(0, examSecondsLeft) % 60;
+  el.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  el.classList.toggle("low", examSecondsLeft <= 300);
+}
+
+function submitExam(auto = false) {
+  if (examSubmitted) return;
+  const answeredCnt = examItems.filter(q => getQuestionStatus(q, examAnswers) !== "none").length;
+  if (!auto && answeredCnt < examItems.length) {
+    const ok = confirm(`Bạn mới trả lời ${answeredCnt}/${examItems.length} câu. Vẫn nộp bài ngay?`);
+    if (!ok) return;
+  }
+  examSubmitted = true;
+  if (examTimerId) clearInterval(examTimerId);
+
+  let mcqCorrect = 0;
+  let tfScore = 0;
+  let tfFull = 0;
+  const mcqs = examItems.filter(q => q.type === "mcq");
+  const tfs = examItems.filter(q => q.type === "tf");
+
+  mcqs.forEach(q => {
+    if (examAnswers[q.id] === q.ans) { mcqCorrect++; removeWrong(q.id); }
+    else addWrong(q.id);
+  });
+  tfs.forEach(q => {
+    const m = examAnswers[q.id] || {};
+    const ok = [0,1,2,3].filter(i => m[i] === q.items[i].a).length;
+    tfScore += tfPoints(ok);
+    if (ok === 4) { tfFull++; removeWrong(q.id); }
+    else addWrong(q.id);
+  });
+  save();
+
+  const mcqScore = mcqCorrect * 0.25;
+  const totalMax = mcqs.length * 0.25 + tfs.length * 1.0;
+  const totalScore = mcqScore + tfScore;
+
+  document.getElementById("examSummary").innerHTML = `
+    <div class="result-hero">
+      <div style="font-size:0.85rem;font-weight:700;color:var(--muted);">${auto ? "HẾT GIỜ — TỰ ĐỘNG NỘP BÀI" : "KẾT QUẢ BÀI THI THỬ"}</div>
+      <div class="result-score">${fmtPts(totalScore)} / ${fmtPts(totalMax)}</div>
+      <div class="result-grid">
+        <div class="result-cell"><b>${mcqCorrect}/${mcqs.length}</b>Trắc nghiệm (${fmtPts(mcqScore)} đ)</div>
+        <div class="result-cell"><b>${tfFull}/${tfs.length}</b>Đúng/Sai trọn vẹn (${fmtPts(tfScore)} đ)</div>
+        <div class="result-cell"><b>${Math.round((totalScore / totalMax) * 100)}%</b>Tỉ lệ đạt điểm</div>
+      </div>
+      <div style="margin-top:12px;">
+        <button class="btn secondary" id="newExamBtn" type="button">↺ Tạo đề thi mới</button>
+      </div>
+    </div>`;
+  document.getElementById("newExamBtn").onclick = () => {
+    document.getElementById("examRunning").classList.add("hidden");
+    document.getElementById("examSetup").classList.remove("hidden");
+  };
+  document.getElementById("submitExamBtn").disabled = true;
+  document.getElementById("submitExamBtn").textContent = "Đã nộp bài";
+  renderExam();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.getElementById("submitExamBtn").onclick = () => submitExam(false);
+
+function renderExam() {
+  const pal = document.getElementById("examPalette");
+  pal.innerHTML = "";
+  let answeredCnt = 0;
+  examItems.forEach((q, i) => {
+    const st = getQuestionStatus(q, examAnswers);
+    if (st !== "none") answeredCnt++;
+    const d = document.createElement("button");
+    d.type = "button";
+    d.className = "q-dot";
+    if (examSubmitted) {
+      if (st === "ok") d.classList.add("ok");
+      else if (st === "partial") d.classList.add("partial");
+      else d.classList.add("bad");
+    } else if (st === "ok" || st === "bad" || st === "partial") {
+      d.classList.add("done");
+    }
+    d.textContent = i + 1;
+    d.onclick = () => {
+      const el = document.getElementById("exam-" + q.id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    pal.appendChild(d);
+  });
+  document.getElementById("examAnswered").textContent = answeredCnt;
+
+  const box = document.getElementById("examQuestions");
+  box.innerHTML = "";
+  examItems.forEach((q, i) => {
+    box.appendChild(buildQuestionCard(q, i, examItems.length, {
+      mode: "exam",
+      ansStore: examAnswers,
+      reveal: examSubmitted,
+      perm: [0, 1, 2, 3],
+      onAnswer: (item, a1, a2) => {
+        if (examSubmitted) return;
+        if (item.type === "mcq") examAnswers[item.id] = a1;
+        else {
+          if (!examAnswers[item.id]) examAnswers[item.id] = {};
+          examAnswers[item.id][a1] = a2;
+        }
+        renderExam();
+      }
+    }));
+  });
+}
+
+// ================= WRONG BANK VIEW =================
+let wrongTempAns = {};
+document.getElementById("clearWrongBtn").onclick = () => {
+  if (state.wrongIds.length === 0) return;
+  if (!confirm("Xóa toàn bộ câu hỏi trong danh sách cần ôn lại?")) return;
+  state.wrongIds = [];
+  wrongTempAns = {};
+  save();
+  renderWrong();
+};
+
+function renderWrong() {
+  const area = document.getElementById("wrongArea");
+  area.innerHTML = "";
+  const items = state.wrongIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+  if (items.length === 0) {
+    area.innerHTML = `<div class="panel empty-state">🎉 Tuyệt vời! Hiện không còn câu sai nào trong danh sách cần ôn lại.</div>`;
+    return;
+  }
+  items.forEach((q, i) => {
+    const a = wrongTempAns[q.id];
+    const rev = q.type === "mcq" ? (a !== undefined) : false;
+    area.appendChild(buildQuestionCard(q, i, items.length, {
+      mode: "wrong",
+      ansStore: wrongTempAns,
+      reveal: rev,
+      perm: [0, 1, 2, 3],
+      onAnswer: (item, a1, a2) => {
+        if (item.type === "mcq") {
+          wrongTempAns[item.id] = a1;
+          state.answers[item.id] = a1;
+          if (a1 === item.ans) {
+            setTimeout(() => { removeWrong(item.id); delete wrongTempAns[item.id]; save(); renderWrong(); }, 950);
+          }
+        } else {
+          if (!wrongTempAns[item.id]) wrongTempAns[item.id] = {};
+          wrongTempAns[item.id][a1] = a2;
+          state.answers[item.id] = Object.assign({}, wrongTempAns[item.id]);
+          const done = [0,1,2,3].every(k => typeof wrongTempAns[item.id][k] === "boolean");
+          if (done) {
+            const ok = [0,1,2,3].filter(k => wrongTempAns[item.id][k] === item.items[k].a).length;
+            if (ok === 4) {
+              setTimeout(() => { removeWrong(item.id); delete wrongTempAns[item.id]; save(); renderWrong(); }, 1200);
+            }
+          }
+        }
+        save();
+        renderWrong();
+      }
+    }));
+  });
+}
+
+// Mount Reference SVGs
+document.getElementById("refSvg1").innerHTML = SVGS.esterification;
+document.getElementById("refSvg2").innerHTML = SVGS.saponification_ester;
+document.getElementById("refSvg3").innerHTML = SVGS.saponification_fat;
+document.getElementById("refSvg4").innerHTML = SVGS.soap_micelle;
+
+// Init
+rebuildPracticeList(true);
+updateStats();
+renderPractice();
+</script>
+</body>
+</html>
